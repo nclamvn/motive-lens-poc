@@ -323,6 +323,56 @@
     0.8
    ],
    "reason": "Chỉ hơn một giờ sau E24 và đầu cửa sổ phân xử, chưa có tuyên bố hay bản thảo là chuyện bình thường ở mọi thế giới, chưa đủ để bác hạn 24 giờ của Kobeissi."
+  },
+  "E28": {
+   "T": [
+    0.08,
+    0.65,
+    0.75,
+    0.7,
+    0.35
+   ],
+   "reason": "Cam kết hash là hành động ràng buộc, chỉ hợp lý khi ông thật sự có tiêu đề một bài chưa lộ, nên W0 gần như bị loại; bản thân cam kết chưa nói nội dung, chỉ nghiêng nhẹ về kết quả lớn, còn W4 khó vì ông đã nói kết quả không về RSA."
+  },
+  "E29": {
+   "T": [
+    0.08,
+    0.5,
+    0.75,
+    0.7,
+    0.2
+   ],
+   "reason": "Một bên thứ hai, đăng trước E24 nhiều giờ, cũng cam kết hash sau khi được brief, xác nhận có kết quả thật; mô tả giải quyết được nhưng gây bực mình hợp với phải chuyển tham số hay thuật toán về lâu dài (W2, W3), không hợp với vụ phá ECC đang chạy, và hơi thừa cho một kết quả cổ điển nhỏ."
+  },
+  "E30": {
+   "T": [
+    0.04,
+    0.05,
+    0.9,
+    0.12,
+    0.05
+   ],
+   "reason": "Tiêu đề khớp cả hai cam kết nói thẳng thuật toán lượng tử tựa đa thức cho lưới module hạng nhỏ trên vành cyclotomic lũy thừa hai, đúng định nghĩa W2 và đúng cấu trúc ML-KEM nhưng là lượng tử nên không thỏa W3; W1 bị lấn át vì phân xử chọn thế giới nặng hơn, W3 chỉ còn nếu song song có tấn công cổ điển riêng."
+  },
+  "E31": {
+   "T": [
+    0.6,
+    0.8,
+    0.8,
+    0.75,
+    0.07
+   ],
+   "reason": "Nói thật thì kết quả không ảnh hưởng Bitcoin, Ethereum là điều tự nhiên ở W1 đến W3 vì secp256k1 không dựa trên lưới; gần như không thể nói vậy nếu secp256k1 hay ECC 256 bit bị phá thực tế."
+  },
+  "E32": {
+   "T": [
+    0.1,
+    0.25,
+    0.8,
+    0.3,
+    0.05
+   ],
+   "reason": "Mô tả kết quả lý thuyết lượng tử đáng kể, không có tấn công thực tế khớp sát W2, chống W4 và W0; nhưng là lời ẩn danh qua hai lớp báo, có thể chỉ lặp lại tiêu đề đã lộ ở E30, nên tôi không đẩy cao hơn."
   }
  },
  "flags": [
@@ -336,8 +386,17 @@
   "[vòng 3] E24, E25, E26 cùng tác nhân, cùng ngày, trong cùng một mạch; không nên coi là ba bằng chứng độc lập, và E25 có thể là hệ quả của cùng nguồn tin với E24.",
   "[vòng 3] E26: trường claim 'Tin đồn AI phá mật mã bị thổi phồng' là diễn giải của người lập sổ về một meme, không phải lời khẳng định nguyên văn; đây là phán đoán lẫn vào lớp sự kiện.",
   "[vòng 3] E24 xếp tầng P đúng về bài đăng, nhưng lõi thông tin (ông có bản thảo của Anthropic) là tự khai, không kiểm được; tầng P không nên làm tăng độ tin của nội dung ấy.",
-  "[vòng 3] E25 có claim null dù là loại say; nên ghi rõ đây là câu giả định để engine không đọc như lời khẳng định về W2."
+  "[vòng 3] E25 có claim null dù là loại say; nên ghi rõ đây là câu giả định để engine không đọc như lời khẳng định về W2.",
+  "[vòng 4] [vòng 4] E28, E29, E30 cùng chứng minh sự tồn tại của một bài báo: nội dung của E28 và E29 chỉ có nghĩa qua tiêu đề ở E30; nếu engine nhân cả ba như bằng chứng độc lập về W2 sẽ đếm trùng. Tôi đã chấm E28, E29 chủ yếu theo sự tồn tại, để phần nội dung cho E30.",
+  "[vòng 4] [vòng 4] E30 tier_reason viết 'hai cam kết độc lập' là diễn giải của người lập sổ: độc lập về người đăng nhưng có thể cùng một nguồn (bản thảo Anthropic phát trước), nên không kiểm được tính độc lập về nguồn tin.",
+  "[vòng 4] [vòng 4] E30 gán tác nhân world nhưng việc lộ tiêu đề do Michael Debono đăng, phép tính hash mới là phần trung tính; nên tách hai phần hoặc ghi rõ.",
+  "[vòng 4] [vòng 4] E29 xếp tầng P nhưng bài gốc của Hoskinson không chụp được, chỉ thấy qua bài trích dẫn của tài khoản khác (C22) và giờ đăng lấy từ FourWeekMBA; theo STANDARDS đây tối đa là S. Loại act chỉ đúng với phần cam kết hash, câu 'giải quyết được nhưng gây bực mình' là lời nói (say) lẫn vào.",
+  "[vòng 4] [vòng 4] E28 tương tự: cam kết hash là act, nhưng câu 'đã xem toàn bộ kết quả và biết nó là thật' là say; tính cả sự kiện với độ thẳng thắn 1 sẽ thổi phồng phần lời nói.",
+  "[vòng 4] [vòng 4] E32 dựa trên 'các nguồn chính phủ' ẩn danh, thuật lại qua hai lớp báo; theo STANDARDS nguồn ẩn danh hoặc chuyển lời hai lớp là tầng X, không phải S. Không có giờ đăng nên không rõ là trước hay sau khi tiêu đề lộ (12:10 UTC), khó loại khả năng chỉ lặp lại E30.",
+  "[vòng 4] [vòng 4] E29 có giờ 01:45 UTC, trước mốc chốt vòng 2 và vòng 3, nhưng chỉ được đưa vào vòng 4; không sai về dữ kiện nhưng cho thấy sổ thu thập trễ, nên ghi chú để không hiểu nhầm thứ tự thông tin.",
+  "[vòng 4] [vòng 4] Lưu ý phân xử: tiêu đề nói lưới module trên vành cyclotomic lũy thừa hai là cấu trúc của ML-KEM, ML-DSA; dù vậy là thuật toán lượng tử nên thuộc W2, không phải W3, trừ khi CIRG hay NIST xác nhận thêm một tấn công cổ điển."
  ],
  "round2_submitted_at": "2026-11-30T07:09:56Z",
- "round3_submitted_at": "2026-11-30T12:14:12Z"
+ "round3_submitted_at": "2026-11-30T12:14:12Z",
+ "round4_submitted_at": "2026-11-30T15:44:35Z"
 }

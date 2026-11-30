@@ -323,6 +323,56 @@
     0.4
    ],
    "reason": "Thêm năm giờ im lặng của CIRG và Anthropic vẫn nằm trong hạn 24 giờ Kobeissi nêu và trong quy trình công bố phối hợp, chỉ hơi nghiêng về W0, gần như không phân biệt thế giới."
+  },
+  "E28": {
+   "T": [
+    0.05,
+    0.6,
+    0.75,
+    0.65,
+    0.3
+   ],
+   "reason": "Cam kết hash tiêu đề là hành động ràng buộc, tự làm hại uy tín nếu không có bài thật, nên gần như loại W0; bản thân hash chưa lộ loại kết quả nên W1, W2, W3 gần nhau, W4 thấp vì ông đã nói không về RSA."
+  },
+  "E29": {
+   "T": [
+    0.05,
+    0.45,
+    0.75,
+    0.7,
+    0.15
+   ],
+   "reason": "Một người ngoài CIRG độc lập cũng có hash tiêu đề và được brief; 'giải quyết được nhưng gây bực mình' hợp với phải chuyển đổi hay đổi tham số trong tương lai (W2, W3), kém hợp kết quả cổ điển nhẹ (W1) và rất kém hợp phá thực tế (W4)."
+  },
+  "E30": {
+   "T": [
+    0.03,
+    0.05,
+    0.95,
+    0.1,
+    0.05
+   ],
+   "reason": "Hai cam kết độc lập đăng trước cùng khớp một tiêu đề về thuật toán LƯỢNG TỬ tựa đa thức cho lưới module hạng nhỏ trên vành cyclotomic lũy thừa 2, đúng định nghĩa W2; W3 chỉ gồm tấn công cổ điển nên không khớp, W4 không liên quan vì thuật toán chưa chạy được trên máy thật."
+  },
+  "E31": {
+   "T": [
+    0.3,
+    0.7,
+    0.75,
+    0.7,
+    0.05
+   ],
+   "reason": "Nếu ông nói thật, kết quả không chạm secp256k1 đang triển khai, gần như loại W4; ở W0 không có kết quả mới nên câu nói về 'kết quả này' kém tự nhiên, còn W1, W2, W3 đều hợp."
+  },
+  "E32": {
+   "T": [
+    0.1,
+    0.15,
+    0.9,
+    0.15,
+    0.05
+   ],
+   "reason": "Nguồn chính phủ mô tả đúng loại kết quả: lý thuyết lượng tử đáng kể, không tấn công thực tế, khớp W2; W1 và W3 là kết quả cổ điển nên mô tả 'lượng tử' khó xảy ra, W4 bị loại bởi câu không có tấn công thực tế."
   }
  },
  "flags": [
@@ -335,8 +385,17 @@
   "[vòng 3] E24, E25, E26 cùng một tác giả trong cùng buổi sáng, tương quan mạnh; E25 và E26 có thể được đọc lại theo E24 nên dễ đếm trùng.",
   "[vòng 3] E26 có claim 'Tin đồn AI phá mật mã bị thổi phồng' là diễn giải của người lập sổ về một meme, lẫn lớp diễn giải vào lớp sự kiện.",
   "[vòng 3] E24 tầng P chỉ đảm bảo ông đã viết như vậy; việc ông có bản thảo là tự khai, không kiểm được.",
-  "[vòng 3] E24 hứa công bố trong 24 giờ: nếu đến khoảng 10:57 UTC 01/12 không có gì, sự kiện vắng mặt ấy nên được ghi riêng, không gộp vào E27."
+  "[vòng 3] E24 hứa công bố trong 24 giờ: nếu đến khoảng 10:57 UTC 01/12 không có gì, sự kiện vắng mặt ấy nên được ghi riêng, không gộp vào E27.",
+  "[vòng 4] E28 gộp một lời nói (đã xem toàn bộ kết quả và biết nó là thật) vào sự kiện loại act; engine sẽ tính phần lời này với độ thẳng thắn 1. Nên tách: act = đăng hash, say = lời khẳng định.",
+  "[vòng 4] E29 tương tự: loại act nhưng chứa lời nhận định 'giải quyết được nhưng gây bực mình' của Hoskinson; phần này nên là say với candor của tác nhân.",
+  "[vòng 4] E29 xếp tầng P nhưng bản chụp là bài trích dẫn của người khác (C22), giờ đăng lấy từ FourWeekMBA; theo STANDARDS bản gốc không chụp được thì tối đa là S.",
+  "[vòng 4] E29 đặt Hoskinson vào tác nhân industry, mà candor industry được chấm theo động cơ trấn an kiểu Coinbase; Hoskinson được brief và cam kết hash là hồ sơ động cơ khác, có thể cần tác nhân riêng.",
+  "[vòng 4] E30 đứng trên E28 và E29: phần sức nặng của E30 (khớp hai cam kết độc lập) phụ thuộc hai sự kiện kia là thật; nội dung tiêu đề là thông tin mới, nhưng engine có thể đếm trùng phần 'có kết quả thật' ba lần.",
+  "[vòng 4] E30 ghi tác nhân world nhưng chuỗi tiêu đề là do Michael Debono đăng; phép tính hash thì trung tính, còn việc tiêu đề lộ ra từ đâu chưa rõ.",
+  "[vòng 4] E30: chưa kiểm được tiêu đề này là bài MỚI (chưa công bố trước 30/11/2026) theo điểm làm rõ 5; tôi chấm như là mới.",
+  "[vòng 4] E32 xếp tầng S nhưng là báo thuật lại báo khác, nguồn chính phủ ẩn danh, chưa chụp gốc; theo STANDARDS gần với X hơn. URL AI Weekly có tiêu đề nhắc Kobeissi, nên E32 có thể chỉ là tiếng vọng của E24, E31 hoặc tiêu đề rò rỉ E30, nguy cơ đếm trùng."
  ],
  "round2_submitted_at": "2026-11-30T07:10:06Z",
- "round3_submitted_at": "2026-11-30T12:14:12Z"
+ "round3_submitted_at": "2026-11-30T12:14:12Z",
+ "round4_submitted_at": "2026-11-30T15:44:35Z"
 }

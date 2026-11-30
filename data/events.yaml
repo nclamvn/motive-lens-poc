@@ -1,5 +1,5 @@
 version: 1
-data_cutoff: '2026-11-30T12:13:00Z'
+data_cutoff: '2026-11-30T15:44:00Z'
 events:
 - id: E01
   date: '2026-11-15'
@@ -393,6 +393,93 @@ events:
   capture:
   - C20
   capture_status: raw
+- id: E28
+  date: '2026-11-30'
+  time_utc: '11:33'
+  actor: kobeissi
+  kind: say
+  round: 4
+  value: Kobeissi đăng một hash SHA3 của tiêu đề bài báo như một cam kết có thể kiểm sau,
+    kèm câu ông đã xem toàn bộ kết quả và biết nó là thật.
+  claim: Đã xem toàn bộ kết quả và biết nó là thật.
+  tier: P
+  tier_reason: 'Bài gốc chụp trực tiếp. Cam kết hash là hành động ràng buộc: không thể đổi
+    tiêu đề sau khi đăng.'
+  url: https://x.com/kaepora/status/2127365359837544675
+  capture:
+  - C21
+  capture_status: raw
+  kind_note: 'Đổi act→say theo cờ của cả hai người gán nhãn vòng 4: phần lời lẫn trong sự
+    kiện; phần hành động (hash khớp) nằm ở E30.'
+- id: E29
+  date: '2026-11-30'
+  time_utc: 01:45
+  actor: industry
+  kind: say
+  round: 4
+  value: Charles Hoskinson (nhà sáng lập Cardano) đăng rằng vừa được brief về điều mọi người
+    đang sợ, rằng nó giải quyết được nhưng gây bực mình, kèm hash SHA-256 của tiêu đề bài
+    báo.
+  claim: Vấn đề giải quyết được nhưng gây bực mình.
+  tier: S
+  tier_reason: 'Bài của Hoskinson hiện nguyên văn trong bài trích dẫn đã chụp (C22); giờ đăng
+    01:45 UTC theo FourWeekMBA. Nguồn brief không nêu. Hạ P→S theo cờ vòng 4: bài gốc không
+    chụp được.'
+  url: https://x.com/_mixy1/status/2127374724791697629
+  capture:
+  - C22
+  capture_status: raw
+  kind_note: 'Đổi act→say theo cờ của cả hai người gán nhãn vòng 4: phần lời lẫn trong sự
+    kiện; phần hành động (hash khớp) nằm ở E30.'
+- id: E30
+  date: '2026-11-30'
+  time_utc: '12:10'
+  actor: world
+  kind: act
+  round: 4
+  value: Michael Debono đăng chuỗi tiêu đề "Quasi-polynomial quantum algorithms for integral
+    lattices and module lattices of small rank over power-of-two cyclotomic rings". Tính lại
+    bằng Python, SHA3-256 của chuỗi này đúng bằng hash Kobeissi đăng (E28) và SHA-256 đúng
+    bằng hash Hoskinson đăng (E29).
+  claim: null
+  tier: P
+  tier_reason: Phép tính tái lập được (C23). Hai cam kết đăng trước khi tiêu đề lộ cùng khớp
+    một chuỗi; có thể chung một nguồn tin.
+  url: https://x.com/_mixy1/status/2127374724791697629
+  capture:
+  - C22
+  - C23
+  capture_status: raw
+- id: E31
+  date: '2026-11-30'
+  time_utc: '12:22'
+  actor: kobeissi
+  kind: say
+  round: 4
+  value: Kobeissi viết thêm rằng để giảm bất định kinh tế, ông cho biết ông không tin kết
+    quả này ảnh hưởng đến Bitcoin hay Ethereum như đang triển khai.
+  claim: Không ảnh hưởng Bitcoin, Ethereum như đang triển khai.
+  tier: P
+  tier_reason: Bài gốc chụp trực tiếp.
+  url: https://x.com/kaepora/status/2127377768606232665
+  capture:
+  - C24
+  capture_status: raw
+- id: E32
+  date: '2026-11-30'
+  actor: official
+  kind: say
+  round: 4
+  value: Theo AI Weekly thuật lại New Scientist, các nguồn chính phủ nói phát hiện là một
+    kết quả lý thuyết lượng tử đáng kể, không có tấn công thực tế lên các thuật toán đang
+    triển khai.
+  claim: Kết quả lý thuyết lượng tử đáng kể, không có tấn công thực tế.
+  tier: X
+  tier_reason: 'Báo thứ cấp thuật lại báo khác, nguồn ẩn danh; chưa chụp được bài gốc New
+    Scientist. Hạ S→X theo cờ vòng 4: nguồn ẩn danh qua hai lớp báo.'
+  url: https://aiweekly.co/alerts/kobeissi-says-leaked-anthropic-cryptanalysis-paper-doesnt-affect-rsa-targets
+  capture: []
+  capture_status: uncaptured
 rounds:
 - round: 1
   cutoff: '2026-11-30T06:30:00Z'
@@ -403,3 +490,7 @@ rounds:
 - round: 3
   cutoff: '2026-11-30T12:13:00Z'
   events: E24-E27
+- round: 4
+  cutoff: '2026-11-30T15:44:00Z'
+  events: E28-E32
+  note: Không thêm sự kiện "vẫn chưa công bố" để tránh đếm trùng như E27 (bài học vòng 3).

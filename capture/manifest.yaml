@@ -228,3 +228,39 @@ captures:
   - name: C20.html
     bytes: 3086
     sha256: 596b0fff01a2a43b0f3b5f21cffbcd7253d13d191902f6c6ea14b78b0cbbb615
+- id: C21
+  url: https://x.com/kaepora/status/2127365359837544675
+  captured_at: '2026-11-30T15:41:29Z'
+  method: browser innerText
+  status: ok
+  files:
+  - name: C21.txt
+    bytes: 460
+    sha256: 8a39964199963eaa63a8fb3ac06329daf0f7d0d6f41a4188b0baee8e599619e5
+- id: C22
+  url: https://x.com/_mixy1/status/2127374724791697629
+  captured_at: '2026-11-30T15:41:42Z'
+  method: browser innerText
+  status: ok
+  files:
+  - name: C22.txt
+    bytes: 757
+    sha256: b194af4248c67d12cd136cd6ebe3c44a852db0766ca3797410b78685ea2c88fb
+- id: C23
+  url: 'local: python hashlib'
+  captured_at: '2026-11-30T15:43:30Z'
+  method: computation
+  status: ok
+  files:
+  - name: C23.txt
+    bytes: 562
+    sha256: aad64f2fb54881f1725da835c0f633ed7111b5aa5c38f0d07b006bfa06e8e32b
+- id: C24
+  url: https://x.com/kaepora/status/2127377768606232665
+  captured_at: '2026-11-30T15:41:02Z'
+  method: browser innerText
+  status: ok
+  files:
+  - name: C24.txt
+    bytes: 455
+    sha256: 38d65f23123ddc5a21ac05e44099cfceae1416c535ef2d540784f261f1bf45d0
