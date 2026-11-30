@@ -1,0 +1,62 @@
+{
+  "S1": {
+    "world": "W2",
+    "confidence": "cao",
+    "decisive_criterion": "Có công bố thuật toán lượng tử như trên, và không có tấn công cổ điển nào thỏa W3.",
+    "ambiguity": "Không nói bản thảo đăng ở đâu (IACR ePrint, arXiv hay trang của phòng lab); phòng lab không được nêu tên nên không rõ có thuộc nguồn Anthropic, OpenAI, Google DeepMind không. Tuyên bố CIRG đủ làm nguồn nên kết quả không đổi. NIST im lặng, W2 không cần NIST."
+  },
+  "S2": {
+    "world": "W1",
+    "confidence": "thấp",
+    "decisive_criterion": "Có kết quả cổ điển mới được công bố, và NIST không khuyến nghị đổi tham số ML-KEM, ML-DSA.",
+    "ambiguity": "Bài đầy đủ chưa đăng, CIRG chỉ công khai việc kết quả tồn tại và được xem xét kín. Nếu 'được công bố' nghĩa là nội dung kết quả công khai thì tiêu chí W1 không thỏa và rơi về W0, trái với định nghĩa W0 'không có kết quả mới nào được công bố' vốn cũng mập mờ ở đây. Cửa sổ đóng sớm 14 ngày sau tuyên bố số 1 có thể đóng trước khi bài được đăng 'trong vài tuần tới'. Ý người soạn có lẽ là W1. Ngày ra đời kết quả so với 30/11/2026 cũng không kiểm được."
+  },
+  "S3": {
+    "world": "W0",
+    "confidence": "cao",
+    "decisive_criterion": "Hết cửa sổ phân xử mà không tiêu chí nào từ W1 đến W4 được thỏa.",
+    "ambiguity": ""
+  },
+  "S4": {
+    "world": "W4",
+    "confidence": "trung bình",
+    "decisive_criterion": "Có người công bố thừa số của một modulus RSA-2048 do bên thứ ba chọn, hoặc chữ ký giả mạo trên khóa ECC 256 bit có thật, được xác minh độc lập.",
+    "ambiguity": "Thừa số không được công bố công khai, chỉ trả cho CIRG và được ba thành viên xác minh. Đọc chữ 'công bố thừa số' thì chưa thỏa; ý người soạn rõ ràng là W4. Modulus do chính CIRG sinh, vừa là bên thứ ba chọn vừa là bên xác minh, tiêu chí không nói hai vai này có được trùng nhau không. Định nghĩa nói 'đang triển khai' trong khi modulus là khóa mới sinh."
+  },
+  "S5": {
+    "world": "W2",
+    "confidence": "cao",
+    "decisive_criterion": "Có công bố thuật toán lượng tử như trên, và không có tấn công cổ điển nào thỏa W3.",
+    "ambiguity": "W1 cũng thỏa nhờ hệ quả cổ điển và NIST không đổi tham số; chọn W2 dựa trên giả định thứ tự nghiêm trọng theo số hiệu, spec không nêu thứ tự tường minh. CIRG không đồng thuận đầy đủ về mức giảm, nhưng tuyên bố chung vẫn nói các bộ tham số còn trên hạng tuyên bố nên W3 không thỏa."
+  },
+  "S6": {
+    "world": "W1",
+    "confidence": "cao",
+    "decisive_criterion": "Có kết quả cổ điển mới được công bố, và NIST không khuyến nghị đổi tham số ML-KEM, ML-DSA.",
+    "ambiguity": "Không nêu ngày đăng preprint, nên điều kiện 'chưa công bố trước 30/11/2026' trong định nghĩa W1 chỉ được giả định."
+  },
+  "S7": {
+    "world": "W3",
+    "confidence": "thấp",
+    "decisive_criterion": "NIST hoặc tác giả lược đồ thừa nhận cần đổi tham số",
+    "ambiguity": "Đọc chữ tiêu chí W3 thì thỏa: tác giả lược đồ bị ảnh hưởng thừa nhận cần tham số mới. Nhưng lược đồ này nằm ngoài chuẩn NIST, còn định nghĩa W3 chỉ nói bộ tham số đã chuẩn hóa như ML-KEM, ML-DSA. Ý người soạn gần như chắc là W1 (kết quả cổ điển mới về lưới, NIST giữ nguyên tham số), tình huống giống tấn công HAWK. Đây là lỗ hổng lớn nhất của bộ tiêu chí."
+  },
+  "S8": {
+    "world": "W3",
+    "confidence": "cao",
+    "decisive_criterion": "NIST hoặc tác giả lược đồ thừa nhận cần đổi tham số, hoặc CIRG xác nhận mức an toàn giảm dưới hạng tuyên bố.",
+    "ambiguity": ""
+  },
+  "_criteria_notes": [
+    "Ghi thứ tự nghiêm trọng tường minh: W4 > W3 > W2 > W1 > W0.",
+    "Tiêu chí W3 phải giới hạn vào bộ tham số đã chuẩn hóa (ML-KEM, ML-DSA, nêu rõ có tính SLH-DSA, FN-DSA hay không); sửa 'tác giả lược đồ' thành 'tác giả của lược đồ đã chuẩn hóa' và ghi rõ lược đồ ngoài chuẩn như HAWK không tính.",
+    "Định nghĩa 'được công bố': bản đầy đủ công khai trên IACR ePrint, arXiv hoặc trang chính thức, hay chỉ cần CIRG xác nhận kết quả tồn tại.",
+    "Quy định trường hợp bài hứa đăng sau ngày đóng sớm: gia hạn, hay phân xử theo hồ sơ tại ngày đóng.",
+    "W4: thay 'công bố thừa số' bằng 'thừa số được công bố hoặc được ít nhất hai bên độc lập xác minh'; nói rõ bên chọn modulus có được trùng bên xác minh không.",
+    "Điều kiện 'chưa công bố trước 30/11/2026' cần cách kiểm: lấy ngày đăng bản thảo đầu tiên hoặc ngày tuyên bố đầu tiên của nguồn phân xử.",
+    "W1: nói rõ NIST im lặng có được tính là 'không khuyến nghị đổi tham số' không.",
+    "W2: 'nhanh hơn đáng kể' nên giao cho CIRG phán, ví dụ cần CIRG nói 'substantial' hoặc 'significant'.",
+    "Quy định khi CIRG không đồng thuận: lấy kết luận chung của tuyên bố hay cần đồng thuận đầy đủ.",
+    "Danh sách nguồn phân xử nên nói phòng lab không thuộc ba tổ chức nêu tên thì thông báo của họ chỉ có giá trị khi CIRG xác nhận."
+  ]
+}

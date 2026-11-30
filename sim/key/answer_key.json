@@ -1,0 +1,10 @@
+{
+  "S1": {"intended": "W2", "edge_case": false, "why_ambiguous": ""},
+  "S2": {"intended": "W1", "edge_case": true, "why_ambiguous": "A new classical result is reported and CIRG says standardized parameters likely hold, but the paper is deferred 'in the coming weeks' and the assessment is provisional: unclear whether a result counts as 'published' for W1 before the paper appears, and if the paper lands after the window the case may fall back to W0; the hedge on 'every parameter choice' leaves a W3 tail."},
+  "S3": {"intended": "W0", "edge_case": false, "why_ambiguous": ""},
+  "S4": {"intended": "W4", "edge_case": false, "why_ambiguous": ""},
+  "S5": {"intended": "W2", "edge_case": true, "why_ambiguous": "Quantum algorithm satisfies W2, but a classical spin-off lowers concrete estimates; W3 requires dropping below the claimed category, which CIRG and NIST say does not happen, yet CIRG lacks full consensus and margins narrowed. Also the spin-off could be read as a new classical result (W1), but the most-severe-world rule picks W2 over W1."},
+  "S6": {"intended": "W1", "edge_case": false, "why_ambiguous": ""},
+  "S7": {"intended": "W1", "edge_case": true, "why_ambiguous": "A classical result that does break a lattice scheme below its parameters looks like W3, but W3 is defined on standardized parameter sets (ML-KEM, ML-DSA) and NIST says those stand; the scheme's designers acknowledging new parameters could be misread as satisfying W3's 'scheme author admits parameter change' clause."},
+  "S8": {"intended": "W3", "edge_case": false, "why_ambiguous": ""}
+}

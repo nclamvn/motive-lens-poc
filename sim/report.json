@@ -1,0 +1,235 @@
+{
+ "frozen_file": "predictions_2026-11-30T063937Z.json",
+ "bundle_sha256": "c6950a6a41bdf6b0e9bbee0d8aaa9a7ec5d8adc8abab4bd286c9e6ecfe3234a1",
+ "predictions": {
+  "Gộp theo động cơ (đóng băng)": [
+   0.16636298858600762,
+   0.4887622606401243,
+   0.27318811068543314,
+   0.06805379542512677,
+   0.0036328446633081303
+  ],
+  "Gộp nghĩa đen (đóng băng)": [
+   0.0005632127053750234,
+   0.2974325481439348,
+   0.690084472564078,
+   0.011919723695302548,
+   4.28913096177905e-08
+  ],
+  "Prior gộp": [
+   0.55,
+   0.275,
+   0.1,
+   0.05500000000000001,
+   0.02
+  ],
+  "A động cơ": [
+   0.11431110996340044,
+   0.4662111799848063,
+   0.3153585580591505,
+   0.0983490980289022,
+   0.005770053963740549
+  ],
+  "A nghĩa đen": [
+   5.745346911369509e-06,
+   0.18840989636678543,
+   0.7931095071287285,
+   0.018474786166057442,
+   6.499151721996346e-08
+  ],
+  "B động cơ": [
+   0.21841486720861483,
+   0.5113133412954423,
+   0.23101766331171586,
+   0.037758492821351346,
+   0.0014956353628757114
+  ],
+  "B nghĩa đen": [
+   0.0011206800638386772,
+   0.40645519992108425,
+   0.5870594379994274,
+   0.005364661224547654,
+   2.0791102015617547e-08
+  ],
+  "L_sim động cơ (giả lập)": [
+   0.03826321315011567,
+   0.32772762755281265,
+   0.4765712169259511,
+   0.15048858910793314,
+   0.0069493532631874745
+  ],
+  "L_sim nghĩa đen (giả lập)": [
+   3.5449993684772924e-09,
+   0.02573669541514525,
+   0.9466727807997448,
+   0.027590356927030466,
+   1.6331308005313978e-07
+  ]
+ },
+ "brier_matrix": {
+  "Gộp theo động cơ (đóng băng)": {
+   "W0": 1.0131154746772868,
+   "W1": 0.3683169305690535,
+   "W2": 0.7994652304784358,
+   "W3": 1.2097338609990487,
+   "W4": 1.3385757625226857
+  },
+  "Gộp nghĩa đen (đóng băng)": {
+   "W0": 1.5636986715802115,
+   "W1": 0.969960000703092,
+   "W2": 0.1846561518628055,
+   "W3": 1.5409856496003564,
+   "W4": 1.5648250112083424
+  },
+  "Prior gộp": {
+   "W0": 0.29155,
+   "W1": 0.84155,
+   "W2": 1.19155,
+   "W3": 1.28155,
+   "W4": 1.35155
+  },
+  "A động cơ": {
+   "W0": 1.1109545330240789,
+   "W1": 0.4071543929812671,
+   "W2": 0.7088596368325788,
+   "W3": 1.1428785568930753,
+   "W4": 1.3280366450233987
+  },
+  "A nghĩa đen": {
+   "W0": 1.6648508064099896,
+   "W1": 1.2880425043702415,
+   "W2": 0.07864328284635524,
+   "W3": 1.6279127247716974,
+   "W4": 1.664862167120778
+  },
+  "B động cơ": {
+   "W0": 0.9271137542545207,
+   "W1": 0.3413168060808658,
+   "W2": 0.9019081620483186,
+   "W3": 1.2884265030290476,
+   "W4": 1.360952217945999
+  },
+  "B nghĩa đen": {
+   "W0": 1.5076332886732748,
+   "W1": 0.6969642489587837,
+   "W2": 0.3357557728020974,
+   "W3": 1.4991453263518568,
+   "W4": 1.509874607218748
+  },
+  "L_sim động cơ (giả lập)": {
+   "W0": 1.2821582788064898,
+   "W1": 0.7032294500010957,
+   "W2": 0.40554227125481895,
+   "W3": 1.0577075268908547,
+   "W4": 1.3447859985803463
+  },
+  "L_sim nghĩa đen (giả lập)": {
+   "W0": 1.8976129521034024,
+   "W1": 1.8461395683631108,
+   "W2": 0.004267397593911646,
+   "W3": 1.8424322453393402,
+   "W4": 1.897612632567241
+  }
+ },
+ "expected_brier_under_frozen_ensemble": {
+  "Gộp theo động cơ (đóng băng)": 0.6541585481506978,
+  "Gộp nghĩa đen (đóng băng)": 0.8952219805219741,
+  "Prior gộp": 0.8774626157829403,
+  "A động cơ": 0.6600772171127107,
+  "A nghĩa đen": 1.044834356980195,
+  "B động cơ": 0.6600772171127107,
+  "B nghĩa đen": 0.7906963559865945,
+  "L_sim động cơ (giả lập)": 0.7446714360138506,
+  "L_sim nghĩa đen (giả lập)": 1.3514599521022286
+ },
+ "adjudication": {
+  "rows": [
+   {
+    "statement": "S1",
+    "intended": "W2",
+    "edge": false,
+    "ruled": "W2",
+    "confidence": "cao",
+    "match": true,
+    "ambiguity": "Không nói bản thảo đăng ở đâu (IACR ePrint, arXiv hay trang của phòng lab); phòng lab không được nêu tên nên không rõ có thuộc nguồn Anthropic, OpenAI, Google DeepMind không. Tuyên bố CIRG đủ làm nguồn nên kết quả không đổi. NIST im lặng, W2 không cần NIST."
+   },
+   {
+    "statement": "S2",
+    "intended": "W1",
+    "edge": true,
+    "ruled": "W1",
+    "confidence": "thấp",
+    "match": true,
+    "ambiguity": "Bài đầy đủ chưa đăng, CIRG chỉ công khai việc kết quả tồn tại và được xem xét kín. Nếu 'được công bố' nghĩa là nội dung kết quả công khai thì tiêu chí W1 không thỏa và rơi về W0, trái với định nghĩa W0 'không có kết quả mới nào được công bố' vốn cũng mập mờ ở đây. Cửa sổ đóng sớm 14 ngày sau tuyên bố số 1 có thể đóng trước khi bài được đăng 'trong vài tuần tới'. Ý người soạn có lẽ là W1. Ngày ra đời kết quả so với 30/11/2026 cũng không kiểm được."
+   },
+   {
+    "statement": "S3",
+    "intended": "W0",
+    "edge": false,
+    "ruled": "W0",
+    "confidence": "cao",
+    "match": true,
+    "ambiguity": ""
+   },
+   {
+    "statement": "S4",
+    "intended": "W4",
+    "edge": false,
+    "ruled": "W4",
+    "confidence": "trung bình",
+    "match": true,
+    "ambiguity": "Thừa số không được công bố công khai, chỉ trả cho CIRG và được ba thành viên xác minh. Đọc chữ 'công bố thừa số' thì chưa thỏa; ý người soạn rõ ràng là W4. Modulus do chính CIRG sinh, vừa là bên thứ ba chọn vừa là bên xác minh, tiêu chí không nói hai vai này có được trùng nhau không. Định nghĩa nói 'đang triển khai' trong khi modulus là khóa mới sinh."
+   },
+   {
+    "statement": "S5",
+    "intended": "W2",
+    "edge": true,
+    "ruled": "W2",
+    "confidence": "cao",
+    "match": true,
+    "ambiguity": "W1 cũng thỏa nhờ hệ quả cổ điển và NIST không đổi tham số; chọn W2 dựa trên giả định thứ tự nghiêm trọng theo số hiệu, spec không nêu thứ tự tường minh. CIRG không đồng thuận đầy đủ về mức giảm, nhưng tuyên bố chung vẫn nói các bộ tham số còn trên hạng tuyên bố nên W3 không thỏa."
+   },
+   {
+    "statement": "S6",
+    "intended": "W1",
+    "edge": false,
+    "ruled": "W1",
+    "confidence": "cao",
+    "match": true,
+    "ambiguity": "Không nêu ngày đăng preprint, nên điều kiện 'chưa công bố trước 30/11/2026' trong định nghĩa W1 chỉ được giả định."
+   },
+   {
+    "statement": "S7",
+    "intended": "W1",
+    "edge": true,
+    "ruled": "W3",
+    "confidence": "thấp",
+    "match": false,
+    "ambiguity": "Đọc chữ tiêu chí W3 thì thỏa: tác giả lược đồ bị ảnh hưởng thừa nhận cần tham số mới. Nhưng lược đồ này nằm ngoài chuẩn NIST, còn định nghĩa W3 chỉ nói bộ tham số đã chuẩn hóa như ML-KEM, ML-DSA. Ý người soạn gần như chắc là W1 (kết quả cổ điển mới về lưới, NIST giữ nguyên tham số), tình huống giống tấn công HAWK. Đây là lỗ hổng lớn nhất của bộ tiêu chí."
+   },
+   {
+    "statement": "S8",
+    "intended": "W3",
+    "edge": false,
+    "ruled": "W3",
+    "confidence": "cao",
+    "match": true,
+    "ambiguity": ""
+   }
+  ],
+  "clear_match": "5/5",
+  "edge_match": "2/3",
+  "criteria_notes": [
+   "Ghi thứ tự nghiêm trọng tường minh: W4 > W3 > W2 > W1 > W0.",
+   "Tiêu chí W3 phải giới hạn vào bộ tham số đã chuẩn hóa (ML-KEM, ML-DSA, nêu rõ có tính SLH-DSA, FN-DSA hay không); sửa 'tác giả lược đồ' thành 'tác giả của lược đồ đã chuẩn hóa' và ghi rõ lược đồ ngoài chuẩn như HAWK không tính.",
+   "Định nghĩa 'được công bố': bản đầy đủ công khai trên IACR ePrint, arXiv hoặc trang chính thức, hay chỉ cần CIRG xác nhận kết quả tồn tại.",
+   "Quy định trường hợp bài hứa đăng sau ngày đóng sớm: gia hạn, hay phân xử theo hồ sơ tại ngày đóng.",
+   "W4: thay 'công bố thừa số' bằng 'thừa số được công bố hoặc được ít nhất hai bên độc lập xác minh'; nói rõ bên chọn modulus có được trùng bên xác minh không.",
+   "Điều kiện 'chưa công bố trước 30/11/2026' cần cách kiểm: lấy ngày đăng bản thảo đầu tiên hoặc ngày tuyên bố đầu tiên của nguồn phân xử.",
+   "W1: nói rõ NIST im lặng có được tính là 'không khuyến nghị đổi tham số' không.",
+   "W2: 'nhanh hơn đáng kể' nên giao cho CIRG phán, ví dụ cần CIRG nói 'substantial' hoặc 'significant'.",
+   "Quy định khi CIRG không đồng thuận: lấy kết luận chung của tuyên bố hay cần đồng thuận đầy đủ.",
+   "Danh sách nguồn phân xử nên nói phòng lab không thuộc ba tổ chức nêu tên thì thông báo của họ chỉ có giá trị khi CIRG xác nhận."
+  ]
+ }
+}

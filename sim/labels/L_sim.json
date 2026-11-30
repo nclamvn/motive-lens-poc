@@ -1,0 +1,256 @@
+{
+  "labeler": "lam-nguyen-GIA-LAP",
+  "variant": "gia lap theo ho so anh Lam, khong phai nhan that",
+  "blind": false,
+  "simulated": true,
+  "exposed_to_predictions": true,
+  "submitted_at": "2026-11-30T06:58:40Z",
+  "priors": {
+    "W0": 0.42,
+    "W1": 0.28,
+    "W2": 0.16,
+    "W3": 0.1,
+    "W4": 0.04,
+    "reason": "Nền lĩnh vực cho thấy phần lớn đợt đồn mật mã là ồn ào hoặc kết quả lý thuyết nhỏ, nhưng AI làm thám mã đang tăng tốc nên không để W1 đến W3 quá thấp; phá RSA thực tế vẫn rất xa."
+  },
+  "candor": {
+    "aaronson": {
+      "c": 0.7,
+      "reason": "Người giữ uy tín học thuật, tự rút lời khi thấy bị trích sai, nhưng từng ở OpenAI và có thể bị ràng buộc giữ kín chi tiết."
+    },
+    "cirg": {
+      "c": 0.4,
+      "reason": "Nhóm đang điều phối công bố có trách nhiệm nên có động cơ hạ nhiệt và nói giảm rủi ro họ thấy, giống người làm bảo mật thường làm."
+    },
+    "lab": {
+      "c": 0.3,
+      "reason": "Lab có lợi ích thương mại và pháp lý trong việc kiểm soát thời điểm và cách kể, phát ngôn nhân viên là quản trị truyền thông."
+    },
+    "official": {
+      "c": 0.6,
+      "reason": "Cơ quan nhà nước sợ gây hoảng thị trường nên thường nói nhẹ hơn điều họ biết, vì thế khi đã nói lo ngại thì đáng tin."
+    },
+    "research": {
+      "c": 0.65,
+      "reason": "Nhà nghiên cứu độc lập ít lợi ích trực tiếp, chủ yếu tò mò và giữ uy tín, nhưng chỉ nghe kể lại."
+    },
+    "pundit": {
+      "c": 0.45,
+      "reason": "Bình luận viên sống bằng sự chú ý nên có động cơ đi trước tin, dù lần này có phần kiểm được."
+    },
+    "rumor": {
+      "c": 0.12,
+      "reason": "Tài khoản đồn được thưởng bằng lượt xem và có thể có lợi ích đầu cơ crypto, nói ra bất kể thế giới nào."
+    },
+    "world": {
+      "c": 0.95,
+      "reason": "Quan sát trung tính không có động cơ, chỉ có sai số đo khi ghi nhận vắng mặt."
+    }
+  },
+  "events": {
+    "E01": {
+      "T": [
+        0.3,
+        0.3,
+        0.35,
+        0.4,
+        0.55
+      ],
+      "reason": "Tin đồn ẩn danh, nghe lại từ thị trường; chỉ nhích nhẹ về phía các thế giới nghiêm trọng vì đồn càng to khi có lửa."
+    },
+    "E02": {
+      "T": [
+        0.15,
+        0.3,
+        0.7,
+        0.45,
+        0.4
+      ],
+      "reason": "Người có chuyên môn lượng tử nghe kể đúng tên Ring-LWE và chữ lượng tử, chi tiết kỹ thuật này khó bịa, nghiêng hẳn về W2."
+    },
+    "E03": {
+      "T": [
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.6
+      ],
+      "reason": "Chuyển lời hai lớp, lượt xem lớn là động cơ lan truyền; chi tiết phân tích thừa số chỉ hợp W4 nhưng giá trị tin rất thấp."
+    },
+    "E04": {
+      "T": [
+        0.15,
+        0.45,
+        0.55,
+        0.5,
+        0.2
+      ],
+      "reason": "Ông gạch bình luận để không thành nguồn xác nhận, nhưng chính việc biết nhiều mà vẫn nói kém xa P cho thấy có chuyện thật nhỏ hơn W4."
+    },
+    "E05": {
+      "T": [
+        0.08,
+        0.6,
+        0.7,
+        0.65,
+        0.4
+      ],
+      "reason": "Người thận trọng như Aaronson nói gần như chắc chắn có kết quả bị giữ lại, điều này rất lạ nếu chỉ là ồn ào."
+    },
+    "E06": {
+      "T": [
+        0.1,
+        0.4,
+        0.65,
+        0.65,
+        0.45
+      ],
+      "reason": "Thống đốc ngân hàng trung ương không có lợi gì khi gây hoảng; ông chọn nói ra nghĩa là có điều đủ nặng để cảnh báo thị trường."
+    },
+    "E07": {
+      "T": [
+        0.05,
+        0.7,
+        0.75,
+        0.35,
+        0.1
+      ],
+      "reason": "Thông tin cụ thể về đột phá lý thuyết không nguy hiểm tức thời khớp nhất với W1 và W2, đẩy lùi W4 và một phần W3."
+    },
+    "E08": {
+      "T": [
+        0.1,
+        0.6,
+        0.75,
+        0.65,
+        0.4
+      ],
+      "reason": "Ban tổ chức đổi lịch có chi phí để dành chỗ cho kết quả Anthropic vào phút chót, cho thấy có thứ mới đáng trình bày."
+    },
+    "E09": {
+      "T": [
+        0.2,
+        0.5,
+        0.7,
+        0.7,
+        0.45
+      ],
+      "reason": "NIST ngồi panel về công bố có trách nhiệm ở hội thảo kín là dấu hiệu có thứ cần bàn cách công bố, không phải chuyện cũ."
+    },
+    "E10": {
+      "T": [
+        0.3,
+        0.4,
+        0.8,
+        0.55,
+        0.35
+      ],
+      "reason": "Prompt talk về thuật toán lượng tử cho lưới đúng vào phiên đó, khớp với lời kể của Leverrier, nghiêng về W2."
+    },
+    "E11": {
+      "T": [
+        0.08,
+        0.5,
+        0.7,
+        0.75,
+        0.55
+      ],
+      "reason": "Lập hẳn một nhóm 21 người để tư vấn công bố vụ phá mã là hành động tốn công, không ai làm thế cho ồn ào."
+    },
+    "E12": {
+      "T": [
+        0.3,
+        0.55,
+        0.7,
+        0.6,
+        0.3
+      ],
+      "reason": "Toàn chuyên gia lưới, không có hạ tầng triển khai, nghĩa là chuyện nằm trong lý thuyết lưới hơn là phá RSA thực tế."
+    },
+    "E13": {
+      "T": [
+        0.65,
+        0.55,
+        0.55,
+        0.5,
+        0.4
+      ],
+      "reason": "Kỹ sư lab phủ nhận theo kiểu quản trị truyền thông, nói được trong mọi thế giới nên gần như không mang tin."
+    },
+    "E14": {
+      "T": [
+        0.35,
+        0.65,
+        0.7,
+        0.5,
+        0.15
+      ],
+      "reason": "Nói một số lời đồn sai hoàn toàn chứ không phải tất cả, kèm kêu gọi chuẩn bị phương án B và C, là cách người trong cuộc hạ nhiệt mà vẫn báo động."
+    },
+    "E15": {
+      "T": [
+        0.35,
+        0.6,
+        0.65,
+        0.6,
+        0.45
+      ],
+      "reason": "Đổi tên phiên ngay sau chuỗi bài là động tác giảm chú ý; người ta chỉ giấu thứ có thật, nhưng cũng có thể chỉ để tránh ồn."
+    },
+    "E16": {
+      "T": [
+        0.15,
+        0.7,
+        0.7,
+        0.4,
+        0.15
+      ],
+      "reason": "Bình luận viên có kiểm được phần chương trình; phần diễn giải lý thuyết lưới khớp với W1 và W2 hơn các thế giới khác."
+    },
+    "E17": {
+      "T": [
+        0.55,
+        0.6,
+        0.6,
+        0.4,
+        0.1
+      ],
+      "reason": "Lời hoài nghi của thành viên CIRG có thể là chiến lược giữ bình tĩnh, nhưng nó loại khá mạnh W4 và làm yếu W3."
+    },
+    "E18": {
+      "T": [
+        0.3,
+        0.3,
+        0.3,
+        0.35,
+        0.55
+      ],
+      "reason": "Người nổi tiếng chuyển lời không nguồn, có động cơ gây chú ý; chỉ nhích rất nhẹ về W4."
+    },
+    "E19": {
+      "T": [
+        0.5,
+        0.55,
+        0.6,
+        0.6,
+        0.4
+      ],
+      "reason": "Lab im lặng hợp với cả giai đoạn công bố có phối hợp lẫn ồn ào; nếu đã phá thực tế thì khó giữ im lâu như vậy."
+    },
+    "E20": {
+      "T": [
+        0.95,
+        0.95,
+        0.95,
+        0.9,
+        0.08
+      ],
+      "reason": "Không có thừa số RSA-2048 nào xuất hiện, điều này gần như loại W4 vì phá thực tế phải để lại dấu vết kiểm được."
+    }
+  },
+  "flags": [
+    "E12: phân loại tám chuyên gia lưới là của người lập sổ, không phải nguồn gốc.",
+    "E19: quan sát vắng mặt dựa trên tìm kiếm, độ chắc thấp hơn hiện diện."
+  ]
+}
