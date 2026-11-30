@@ -1,6 +1,6 @@
 # Hợp đồng POC. Bàn đọc động cơ
 
-Trạng thái. BẢN NHÁP chờ anh Lâm duyệt ba điểm dưới đây. Mọi thứ trong repo được dựng theo bản nháp này.
+Trạng thái. ĐÃ DUYỆT bởi Nguyễn Cảnh Lâm ngày 30/11/2026 lúc 13:49 giờ Việt Nam (06:49 UTC). Dự báo đã đóng băng trước đó lúc 06:39:37 UTC theo đúng bản này.
 
 ## 1. Mục tiêu
 
