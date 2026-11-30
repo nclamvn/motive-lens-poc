@@ -35,3 +35,8 @@ actors:
   name: Doanh nghiệp bị ảnh hưởng
   role: Doanh nghiệp có tài sản hoặc khách hàng chịu rủi ro nếu mật mã bị phá, như
     sàn Coinbase.
+- id: kobeissi
+  name: Nadim Kobeissi
+  role: Nhà mật mã ứng dụng độc lập ở Paris, giám đốc Symbolic Software. Không thuộc
+    CIRG, không thuộc lab. Công khai chế giễu làn sóng tin đồn và có xung đột cá nhân
+    công khai với Steve Weis của Anthropic.

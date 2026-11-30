@@ -189,3 +189,42 @@ captures:
   - name: C16.html
     bytes: 218611
     sha256: c555384f6a5b06ef94c1d382543837808b2783d0b47a273225a9efca0c4adbb4
+- id: C17
+  url: https://x.com/kaepora/status/2127356379153211694
+  captured_at: '2026-11-30T12:11:48Z'
+  method: browser innerText
+  status: ok
+  files:
+  - name: C17.txt
+    bytes: 1062
+    sha256: 19cd6176162ac3c6431c8f0b470ecbe4c2e57b91450502f831162d780aed7404
+- id: C18
+  url: https://x.com/kaepora/status/2127266396338069613
+  captured_at: '2026-11-30T12:11:58Z'
+  method: browser innerText
+  status: ok
+  files:
+  - name: C18.txt
+    bytes: 517
+    sha256: eea0946a0b7b63d49e7ba0979fd1712e2af4654d2399adc5ea2d494bda57b037
+- id: C19
+  url: https://x.com/kaepora/status/2127264527414665314
+  captured_at: '2026-11-30T12:05:00Z'
+  method: screenshot transcription
+  status: ok
+  files:
+  - name: C19.txt
+    bytes: 493
+    sha256: 5af4e2865adfeeea2d0c8058cbd17deda8df1116f2053086fcb41dbd607b5370
+- id: C20
+  url: https://cirg.org/statements/1/
+  captured_at: '2026-11-30T12:12:21Z'
+  method: curl raw
+  status: ok
+  files:
+  - name: C20.headers
+    bytes: 713
+    sha256: f1ce9224d455550c1293a21eedc012b3d0f9e43a5c95e41ef18529b35ae0e912
+  - name: C20.html
+    bytes: 3086
+    sha256: 596b0fff01a2a43b0f3b5f21cffbcd7253d13d191902f6c6ea14b78b0cbbb615
