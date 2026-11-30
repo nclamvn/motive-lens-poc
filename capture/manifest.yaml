@@ -264,3 +264,21 @@ captures:
   - name: C24.txt
     bytes: 455
     sha256: 38d65f23123ddc5a21ac05e44099cfceae1416c535ef2d540784f261f1bf45d0
+- id: C25
+  url: https://cirg.org/statements/1/
+  captured_at: '2026-11-30T23:57:32Z'
+  method: curl raw
+  status: ok
+  files:
+  - name: C25.headers
+    bytes: 711
+    sha256: e59324f5cbfb5d9a91caa02993feccb1a9aff414d01d49394b641b94f3be2047
+  - name: C25.html
+    bytes: 11053
+    sha256: 778ea625971b4ceaa59a18072444ffb51cb2b8be9d392f3a7887330b84177246
+- id: C26
+  url: https://github.com/anthropics/formal-math
+  captured_at: '2026-11-30T23:58:05Z'
+  method: git ls-remote
+  status: 'ok: HEAD 487d55985d80f85f6b749248c513ec43eae38336'
+  files: []
