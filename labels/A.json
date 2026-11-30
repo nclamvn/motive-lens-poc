@@ -1,0 +1,255 @@
+{
+  "labeler": "claude-blind-A",
+  "variant": "nha phan tich tinh bao",
+  "blind": true,
+  "submitted_at": "2026-11-30T06:36:59Z",
+  "priors": {
+    "W0": 0.55,
+    "W1": 0.25,
+    "W2": 0.1,
+    "W3": 0.07,
+    "W4": 0.03,
+    "reason": "Kết quả thám mã lưới cổ điển mới khá thường gặp, thuật toán lượng tử mới cho lưới hiếm, làm hỏng tham số chuẩn hiếm hơn, phá RSA hay ECC thực tế gần như không có tiền lệ."
+  },
+  "candor": {
+    "aaronson": {
+      "c": 0.75,
+      "reason": "Động cơ chính là giữ uy tín học thuật, ông tự rút lời và tách rõ điều biết với điều nghe đồn."
+    },
+    "cirg": {
+      "c": 0.55,
+      "reason": "Động cơ chính là quản lý việc công bố có trách nhiệm, nên có thể hạ giọng hoặc úp mở để tránh hoảng loạn."
+    },
+    "lab": {
+      "c": 0.35,
+      "reason": "Động cơ chính là giữ bí mật kết quả và tránh bị gắn với tin đồn, lời phủ nhận rẻ và mang tính chiến lược."
+    },
+    "official": {
+      "c": 0.55,
+      "reason": "Động cơ chính là ổn định tài chính, nói mơ hồ để cảnh báo mà không gây hoảng."
+    },
+    "research": {
+      "c": 0.7,
+      "reason": "Động cơ chính là tò mò chuyên môn, ít lợi ích riêng, nhưng nội dung là nghe kể."
+    },
+    "pundit": {
+      "c": 0.45,
+      "reason": "Động cơ chính là thu hút tương tác, hay diễn giải vượt quá nguồn."
+    },
+    "rumor": {
+      "c": 0.1,
+      "reason": "Động cơ chính là lượt xem và đầu cơ, không có tiếp cận nguồn thật."
+    },
+    "world": {
+      "c": 0.95,
+      "reason": "Không có động cơ chiến lược, chỉ là quan sát vắng mặt."
+    }
+  },
+  "events": {
+    "E01": {
+      "T": [
+        0.45,
+        0.5,
+        0.5,
+        0.5,
+        0.6
+      ],
+      "reason": "Tin đồn ẩn danh nghe lại, nổ ra ở mọi thế giới khi thị trường đang hoảng, chỉ hơi nghiêng về W4."
+    },
+    "E02": {
+      "T": [
+        0.15,
+        0.35,
+        0.75,
+        0.45,
+        0.3
+      ],
+      "reason": "Nhà nghiên cứu có tên nghe kể cụ thể về tấn công lượng tử lên Ring-LWE, chi tiết khớp W2 và khó tự bịa."
+    },
+    "E03": {
+      "T": [
+        0.4,
+        0.45,
+        0.5,
+        0.5,
+        0.6
+      ],
+      "reason": "Chuyển lời hai lớp, lượt xem cao do lan truyền chứ không do nguồn, gần như không mang thông tin."
+    },
+    "E04": {
+      "T": [
+        0.5,
+        0.75,
+        0.7,
+        0.6,
+        0.1
+      ],
+      "reason": "Aaronson tự rút lời, nói điều ông chắc chắn kém xa Factoring in P; tự hạ mức là tín hiệu chống W4 đáng tin."
+    },
+    "E05": {
+      "T": [
+        0.15,
+        0.7,
+        0.75,
+        0.75,
+        0.6
+      ],
+      "reason": "Người giữ uy tín nói gần chắc các lab giữ kết quả mật mã lớn, làm W0 khó đứng nhưng không phân biệt bản chất."
+    },
+    "E06": {
+      "T": [
+        0.25,
+        0.45,
+        0.6,
+        0.65,
+        0.6
+      ],
+      "reason": "Thống đốc nói mơ hồ về rủi ro mã hóa, có động cơ ổn định thị trường nên chỉ đẩy nhẹ khỏi W0."
+    },
+    "E07": {
+      "T": [
+        0.1,
+        0.85,
+        0.85,
+        0.4,
+        0.05
+      ],
+      "reason": "Thông tin cụ thể về đột phá thám mã lý thuyết không nguy hiểm tức thời, khớp W1 và W2, chống mạnh W4."
+    },
+    "E08": {
+      "T": [
+        0.35,
+        0.75,
+        0.8,
+        0.75,
+        0.4
+      ],
+      "reason": "Ban tổ chức dành phiên riêng cho kết quả Anthropic tại hội thảo lưới, hành động tốn uy tín, W0 chỉ còn lối HAWK."
+    },
+    "E09": {
+      "T": [
+        0.35,
+        0.6,
+        0.7,
+        0.8,
+        0.5
+      ],
+      "reason": "NIST ngồi panel về không công bố có trách nhiệm ở hội thảo kín, hợp nhất khi tham số chuẩn có thể bị ảnh hưởng."
+    },
+    "E10": {
+      "T": [
+        0.35,
+        0.45,
+        0.85,
+        0.5,
+        0.35
+      ],
+      "reason": "Boneh trình bày về thuật toán lượng tử cho lưới đúng hội thảo này, tín hiệu hành động rõ nhất cho W2."
+    },
+    "E11": {
+      "T": [
+        0.1,
+        0.6,
+        0.75,
+        0.85,
+        0.7
+      ],
+      "reason": "Lập nhóm 21 người để tư vấn công bố một vụ phá mã là chi phí thật, gần như loại W0, càng hợp khi vụ việc nặng."
+    },
+    "E12": {
+      "T": [
+        0.4,
+        0.75,
+        0.8,
+        0.4,
+        0.1
+      ],
+      "reason": "Thành phần toàn chuyên gia lưới, vắng NIST và OpenSSL, cho thấy vấn đề lý thuyết lưới chứ không phải hệ đang triển khai."
+    },
+    "E13": {
+      "T": [
+        0.55,
+        0.5,
+        0.5,
+        0.45,
+        0.4
+      ],
+      "reason": "Nhân viên lab phủ nhận úp mở là lời rẻ, công ty có động cơ giữ im lặng ở mọi thế giới."
+    },
+    "E14": {
+      "T": [
+        0.4,
+        0.65,
+        0.75,
+        0.6,
+        0.1
+      ],
+      "reason": "Thành viên CIRG nói có tin đồn sai hoàn toàn và kêu chuẩn bị phương án B, C; chống W4, nghiêng về lo cho PQC."
+    },
+    "E15": {
+      "T": [
+        0.45,
+        0.6,
+        0.6,
+        0.55,
+        0.4
+      ],
+      "reason": "Đổi tên phiên để giảm nhiệt sau khi bị chú ý xảy ra ở hầu hết thế giới, ít phân biệt."
+    },
+    "E16": {
+      "T": [
+        0.3,
+        0.65,
+        0.65,
+        0.55,
+        0.3
+      ],
+      "reason": "Bình luận viên tự diễn giải từ chương trình hội thảo, phần lớn là suy luận lại từ E08, thông tin thêm ít."
+    },
+    "E17": {
+      "T": [
+        0.6,
+        0.6,
+        0.55,
+        0.35,
+        0.1
+      ],
+      "reason": "Thành viên CIRG hoài nghi có phá mã được chứng minh sớm, chống W4 và phần nào W3."
+    },
+    "E18": {
+      "T": [
+        0.45,
+        0.5,
+        0.5,
+        0.5,
+        0.6
+      ],
+      "reason": "Người nổi tiếng chuyển lời không nguồn về RSA-2048, khuếch đại tin đồn chứ không thêm bằng chứng."
+    },
+    "E19": {
+      "T": [
+        0.6,
+        0.55,
+        0.55,
+        0.55,
+        0.5
+      ],
+      "reason": "Lab im lặng là chính sách mặc định khi có hay không có kết quả, gần như không mang thông tin."
+    },
+    "E20": {
+      "T": [
+        0.95,
+        0.95,
+        0.95,
+        0.95,
+        0.6
+      ],
+      "reason": "Chưa ai công bố thừa số RSA-2048, giảm nhẹ W4 vì phá thực tế thường lộ ra nhanh nhưng cửa sổ còn mở."
+    }
+  },
+  "flags": [
+    "E01 và E03 dùng cùng một url (dòng thời gian của Alex Thorn), không phải bài gốc; có thể hai sự kiện cùng một nguồn trung gian.",
+    "E12 có phần phân loại chuyên môn do người lập sổ tự làm, nên ranh giới tám chuyên gia lưới mang tính diễn giải.",
+    "E16 phần lớn suy ra từ cùng chương trình hội thảo như E08, dễ đếm trùng bằng chứng."
+  ]
+}

@@ -1,0 +1,27 @@
+# Tác nhân. Chỉ ghi vai trò và vị trí, không ghi đánh giá động cơ. Động cơ là nhãn, nằm ở labels/.
+version: 1
+actors:
+  - id: aaronson
+    name: "Scott Aaronson"
+    role: "Giáo sư khoa học máy tính, ĐH Texas tại Austin; từng làm việc tại OpenAI. Viết blog Shtetl-Optimized."
+  - id: cirg
+    name: "CIRG và ban tổ chức hội thảo"
+    role: "21 nhà mật mã trong Cryptography Incident Review Group, gồm ban tổ chức và diễn giả hội thảo Lattice Frontier như Vaikuntanathan, Boneh, Fenzi, Ryan Williams. Tham gia với tư cách cá nhân."
+  - id: lab
+    name: "Anthropic và nhân viên"
+    role: "Phòng lab được nêu tên trong tin đồn; Steve Weis là kỹ sư Anthropic, không có tên trong danh sách CIRG."
+  - id: official
+    name: "Cơ quan nhà nước"
+    role: "Ngân hàng Trung ương Anh, NIST."
+  - id: research
+    name: "Nhà nghiên cứu độc lập"
+    role: "Nhà nghiên cứu không thuộc CIRG và không thuộc lab, như Anthony Leverrier (sửa lỗi lượng tử)."
+  - id: pundit
+    name: "Bình luận viên"
+    role: "Andrew Curran, người bình luận về AI trên X."
+  - id: rumor
+    name: "Tài khoản tin đồn"
+    role: "Tài khoản X ẩn danh hoặc người chuyển lời không nêu nguồn, kể cả người nổi tiếng chuyển tiếp lời kể."
+  - id: world
+    name: "Quan sát trung tính"
+    role: "Sự kiện không do tác nhân nào chủ động tạo ra, như việc một điều gì đó chưa xảy ra."

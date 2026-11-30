@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bàn đọc động cơ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+{{CSS}}
+.tri{display:grid;gap:4px}.tri .track{height:16px}.tri .pct{top:0;line-height:16px;font-size:12px}
+.fill.pri{background:var(--strong)}
+.sw.pri{background:var(--strong)}
+.state{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--ink);margin-left:8px;vertical-align:middle}
+.state.live{border-style:dashed}
+details{margin-top:6px}summary{cursor:pointer;font-size:12.5px;color:var(--sub)}
+details p{margin:6px 0 0;font-size:12.5px;color:var(--sub)}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.lbl h3{font:600 16px/1.25 "Noto Serif",Georgia,serif;margin:0 0 8px}
+.mini{width:100%;font-size:13px}.mini td,.mini th{padding:6px 4px}.mini td.n{text-align:right;white-space:nowrap}
+ol.issues{margin:0;padding-left:20px}ol.issues li{margin-bottom:8px;font-size:13.5px}
+.err{padding:22px;border:1px dashed var(--ink);border-radius:10px}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">Bàn đọc động cơ<small>POC phương pháp, ca tin đồn AI phá mật mã</small></div>
+  <a href="#worlds">Dự báo đóng băng</a>
+  <a href="#labelers">Người gán nhãn</a>
+  <a href="#ledger">Sổ sự kiện</a>
+  <a href="#sandbox">Bàn thử động cơ</a>
+  <a href="#freeze">Đóng băng và phân xử</a>
+  <a href="#issues">Vấn đề đã biết</a>
+  <div class="foot" id="footnote"></div>
+</aside>
+<main>
+<header>
+  <h1 id="finding">Đang nạp nguồn sự thật…</h1>
+  <p class="lead">Trang này không chứa dữ liệu. Nó đọc gói <span class="mono">data/bundle.json</span> gồm bản chụp nguồn, sổ sự kiện, hai bộ nhãn mù và dự báo đã đóng băng. Sự kiện và diễn giải nằm ở hai lớp tách biệt. Mọi con số dưới đây truy được về một dòng trong sổ và một bản chụp có SHA-256.</p>
+</header>
+<div class="grid" id="kpis"></div>
+
+<section id="worlds">
+  <div class="card">
+    <h2>Dự báo đóng băng <span class="state">bản đóng băng</span></h2>
+    <p class="note">Mỗi thế giới có ba thanh. Prior là niềm tin trước khi đọc sổ. Nghĩa đen tin mọi câu nói như mô tả trung thực và đếm mỗi dòng như bằng chứng độc lập. Theo động cơ trừ phát ngôn chiến lược, pha loãng theo tầng nguồn và tính đến việc nhiều dòng kể cùng một sự kiện. Vạch đứng là khoảng 10 đến 90% của từng người gán nhãn.</p>
+    <div id="cmp"></div>
+    <div class="legend"><span><i class="sw pri"></i>Prior</span><span><i class="sw lit"></i>Đọc nghĩa đen</span><span><i class="sw"></i>Đọc theo động cơ</span></div>
+  </div>
+</section>
+
+<section id="labelers">
+  <h2>Hai người gán nhãn mù</h2>
+  <p class="note">Hai lượt Claude độc lập, cùng rubric, hai đề bài khác nhau, không thấy nhãn của nhau. Vì dùng chung một mô hình nền, độ lệch giữa họ thấp hơn độ lệch giữa hai người thật. Chỗ dành cho bộ nhãn của anh Lâm là <span class="mono">labels/L.json</span>.</p>
+  <div class="two" id="lbls"></div>
+</section>
+
+<section id="ledger">
+  <h2>Sổ sự kiện</h2>
+  <p class="note">Cột sự kiện chỉ ghi điều kiểm được. Diễn giải của từng người gán nhãn nằm trong phần mở rộng. Giá trị thông tin là mức một dòng phân biệt các thế giới sau khi đã trừ động cơ, trung bình hai người gán nhãn.</p>
+  <div class="card" style="padding:8px 12px"><table class="stack"><thead><tr><th>Ngày</th><th>Tác nhân</th><th>Sự kiện, và lớp diễn giải</th><th>Loại</th><th>Nguồn</th><th>Thông tin</th></tr></thead><tbody id="obs"></tbody></table></div>
+</section>
+
+<section id="sandbox">
+  <h2>Bàn thử động cơ <span class="state live">đang chạy, không phải bản đóng băng</span></h2>
+  <p class="note">Đổi giả định về động cơ và xem dự báo dịch chuyển. Mọi thay đổi ở đây không chạm bản đóng băng. Signpost là các sự kiện tương lai với khả năng do Claude đặt trước, dùng để tập xem mỗi dấu hiệu loại bớt thế giới nào.</p>
+  <div class="two">
+    <div class="card"><h3 class="serif" style="margin:0 0 6px">Độ thẳng thắn trung bình</h3><div id="sliders"></div><p style="margin-top:12px"><button id="reset" type="button">Trả về nhãn gốc</button></p></div>
+    <div class="card"><h3 class="serif" style="margin:0 0 6px">Signpost</h3><div class="signs" id="signList"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div id="live"></div></div>
+</section>
+
+<section id="freeze">
+  <div class="card">
+    <h2>Đóng băng và phân xử</h2>
+    <div id="frz"></div>
+  </div>
+</section>
+
+<section id="issues">
+  <div class="card">
+    <h2>Vấn đề đã biết</h2>
+    <p class="note">Cờ do chính hai người gán nhãn nêu, cùng giới hạn của phương pháp. Ghi lại để sửa ở phiên bản sau, không sửa lén sau khi đã đóng băng.</p>
+    <ol class="issues" id="iss"></ol>
+  </div>
+</section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pc=x=>(x>0&&x<.005?'<1':Math.round(x*100))+'%';
+const WS=['W0','W1','W2','W3','W4'],QT={P:1,S:.75,H:.5,X:.25};
+const SIGNS=[
+ {n:'CIRG chỉ nói về HAWK và quy trình chung',T:[.85,.25,.1,.05,.02]},
+ {n:'CIRG nêu một thuật toán lượng tử cho lưới',T:[.02,.1,.9,.2,.05]},
+ {n:'Anthropic đăng nghiên cứu thám mã cổ điển mới kèm paper',T:[.05,.8,.4,.6,.3]},
+ {n:'NIST thông báo xem lại tham số ML-KEM hoặc ML-DSA',T:[.02,.1,.3,.9,.4]},
+ {n:'Khuyến cáo khẩn thay chứng thư từ CISA hoặc trình duyệt',T:[.01,.02,.03,.2,.9]},
+ {n:'Có người công bố thừa số RSA-1024 hoặc RSA-2048',T:[.001,.001,.001,.01,.9]}].map(s=>({...s,on:false}));
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function gamma(a,r){if(a<1)return gamma(a+1,r)*Math.pow(r(),1/a);const d=a-1/3,c=1/Math.sqrt(9*d);for(;;){let x,v;do{x=gauss(r);v=1+c*x}while(v<=0);v=v*v*v;const u=r();if(u<1-.0331*x**4||Math.log(u)<.5*x*x+d*(1-v+Math.log(v)))return d*v}}
+function beta(m,k,r){const a=Math.max(m*k,.05),b=Math.max((1-m)*k,.05),x=gamma(a,r),y=gamma(b,r);return x/(x+y)}
+function lik(T,q,c){const tb=T.reduce((s,x)=>s+x,0)/T.length;return T.map(t=>(1-q)+q*(c*t+(1-c)*tb))}
+let B,EV,ACT,LBL,P,cand={};
+const qof=e=>QT[e.tier]*(e.capture_status==='uncaptured'?.8:1);
+function post(L,cd,lam){const lp=WS.map(w=>Math.log(L.priors[w]));
+ for(const e of EV){const T=L.events[e.id].T,c=e.kind==='act'?1:cd[e.actor];lik(T,qof(e),c).forEach((l,j)=>lp[j]+=lam*Math.log(l))}
+ for(const s of SIGNS)if(s.on)s.T.forEach((l,j)=>lp[j]+=Math.log(l));
+ const mx=Math.max(...lp),ex=lp.map(x=>Math.exp(x-mx)),z=ex.reduce((s,x)=>s+x,0);return ex.map(x=>x/z)}
+function mc(L,means,N){const pr=P.params,r=rng(pr.seed),acc=[0,0,0,0,0],ks=Object.keys(L.candor);
+ for(let n=0;n<N;n++){const cd={};ks.forEach(a=>cd[a]=beta(means[a],pr.concentration,r));const lam=beta(pr.lambda_mean,pr.concentration,r);post(L,cd,lam).forEach((v,j)=>acc[j]+=v)}
+ const z=acc.reduce((s,x)=>s+x,0);return acc.map(x=>x/z)}
+function bars(rows){return rows.map(([cls,v,band])=>'<div class="track"><div class="fill '+cls+'" style="width:'+(v*100).toFixed(1)+'%"></div>'+(band||[]).map(b=>'<div class="band" style="left:'+(b[0]*100).toFixed(1)+'%;width:'+Math.max((b[1]-b[0])*100,.6).toFixed(1)+'%"></div>').join('')+'<span class="pct">'+pc(v)+'</span></div>').join('')}
+function renderFrozen(){const E=P.ensemble,wd=B.worlds.worlds,top=E.motive.indexOf(Math.max(...E.motive)),lt=E.literal.indexOf(Math.max(...E.literal)),pt=E.prior.indexOf(Math.max(...E.prior));
+ $('finding').textContent='Đọc theo động cơ, thế giới khớp nhất là “'+wd[top].name+'” ('+pc(E.motive[top])+'). Đọc nghĩa đen sẽ chọn “'+wd[lt].name+'” ('+pc(E.literal[lt])+'). Phá thực tế hệ đang chạy: '+pc(E.motive[4])+'.';
+ const names=P.blind_labelers,agree=WS.reduce((s,_,j)=>s+Math.abs(P.per_labeler[names[0]].motive[j]-P.per_labeler[names[names.length-1]].motive[j]),0)/2;
+ $('kpis').innerHTML=[['Theo động cơ',wd[top].id+' · '+pc(E.motive[top]),wd[top].name],['Nghĩa đen',wd[lt].id+' · '+pc(E.literal[lt]),wd[lt].name],['Prior',wd[pt].id+' · '+pc(E.prior[pt]),'Trước khi đọc sổ'],['Lệch giữa hai người gán nhãn',Math.round(agree*100)+' điểm','Khoảng cách tổng biến thiên']].map(k=>'<div class="card kpi"><div class="l">'+esc(k[0])+'</div><div class="v">'+esc(k[1])+'</div><div class="n">'+esc(k[2])+'</div></div>').join('');
+ $('cmp').innerHTML='<div class="cmp" style="grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)">'+wd.map((w,j)=>'<div class="wname"><b>'+esc(w.id)+' · '+esc(w.name)+'</b><span>'+esc(w.definition)+'</span></div><div class="tri">'+bars([['pri',E.prior[j]],['lit',E.literal[j]],['',E.motive[j],names.map(n=>P.per_labeler[n].band[j])]])+'</div>').join('')+'</div>';
+ $('lbls').innerHTML=names.map(n=>{const L=LBL[n],R=P.per_labeler[n];return '<div class="card lbl"><h3>'+esc(L.labeler)+'</h3><p class="note" style="margin:0 0 8px">Đề bài: '+esc(L.variant)+' · nộp '+esc(L.submitted_at)+'</p><table class="mini"><thead><tr><th>Thế giới</th><th>Prior</th><th>Nghĩa đen</th><th>Động cơ</th></tr></thead><tbody>'+WS.map((w,j)=>'<tr><td>'+w+'</td><td class="n">'+pc(R.prior[j])+'</td><td class="n">'+pc(R.literal[j])+'</td><td class="n"><b>'+pc(R.motive[j])+'</b></td></tr>').join('')+'</tbody></table><details><summary>Độ thẳng thắn đã chấm</summary>'+Object.entries(L.candor).map(([a,v])=>'<p><b>'+esc(ACT[a]?.name||a)+'</b> '+Math.round(v.c*100)+'%. '+esc(v.reason)+'</p>').join('')+'</details><details><summary>Lý do chọn prior</summary><p>'+esc(L.priors.reason)+'</p></details></div>'}).join('');
+ const info=EV.map(e=>{const xs=names.map(n=>P.per_labeler[n].info[e.id]);return{v:xs.reduce((s,x)=>s+x.nats,0)/xs.length,w:xs.map(x=>x.pushes)}}),mx=Math.max(...info.map(x=>x.v));
+ const caps=Object.fromEntries(B.manifest.captures.map(c=>[c.id,c]));
+ $('obs').innerHTML=EV.map((e,i)=>{const f=info[i],same=f.w.every(x=>x===f.w[0]);return '<tr><td class="date" data-l="Ngày">'+esc(e.date)+(e.time_utc?' '+esc(e.time_utc)+' UTC':'')+'</td><td data-l="Tác nhân">'+esc(ACT[e.actor]?.name)+'</td><td data-l="Sự kiện"><div class="said">'+esc(e.id)+'. '+esc(e.value)+'</div><details><summary>Lớp diễn giải</summary>'+names.map(n=>'<p><b>'+esc(LBL[n].labeler)+'</b> T = '+LBL[n].events[e.id].T.join(' / ')+'. '+esc(LBL[n].events[e.id].reason)+'</p>').join('')+'<p>Tầng '+esc(e.tier)+'. '+esc(e.tier_reason)+'</p></details></td><td data-l="Loại"><span class="pill '+e.kind+'">'+(e.kind==='act'?'Hành động':'Lời nói')+'</span></td><td data-l="Nguồn"><a href="'+esc(e.url)+'" target="_blank" rel="noopener">'+esc(e.tier)+'</a><div class="mono">'+((e.capture||[]).map(c=>esc(c)+' '+esc((caps[c]?.files.find(f=>f.name.endsWith('.html')||f.name.endsWith('.txt'))||{}).sha256?.slice(0,8)||'')).join('<br>')||'chưa chụp')+'</div></td><td class="info" data-l="Thông tin"><small>'+(f.v<.15?'Gần như rỗng':'Đẩy về '+(same?f.w[0]:f.w.join('/')))+'</small><div class="t"><div class="f" style="width:'+(f.v/mx*100).toFixed(0)+'%"></div></div></td></tr>'}).join('');
+}
+function initSandbox(){const names=P.blind_labelers;Object.keys(ACT).forEach(a=>cand[a]=names.reduce((s,n)=>s+LBL[n].candor[a].c,0)/names.length);
+ $('sliders').innerHTML=Object.keys(cand).filter(a=>a!=='world').map(a=>'<div class="slider"><label for="s-'+a+'"><span>'+esc(ACT[a].name)+'</span><span id="v-'+a+'">'+Math.round(cand[a]*100)+'%</span></label><input type="range" id="s-'+a+'" data-a="'+a+'" min="0.02" max="0.98" step="0.02" value="'+cand[a].toFixed(2)+'"></div>').join('');
+ $('signList').innerHTML=SIGNS.map((s,i)=>'<label class="sign"><input type="checkbox" data-s="'+i+'"><div><b>'+esc(s.n)+'</b></div></label>').join('')}
+function renderLive(){const names=P.blind_labelers,acc=[0,0,0,0,0];
+ for(const n of names){const L=LBL[n],means={};Object.keys(L.candor).forEach(a=>means[a]=a==='world'?L.candor[a].c:L.candor[a].c+(cand[a]-names.reduce((s,m)=>s+LBL[m].candor[a].c,0)/names.length));Object.keys(means).forEach(a=>means[a]=Math.min(.98,Math.max(.02,means[a])));mc(L,means,800).forEach((v,j)=>acc[j]+=v/names.length)}
+ const E=P.ensemble,wd=B.worlds.worlds;
+ $('live').innerHTML='<div class="cmp" style="grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)">'+wd.map((w,j)=>'<div class="wname"><b>'+esc(w.id)+' · '+esc(w.name)+'</b><span>Đóng băng '+pc(E.motive[j])+'</span></div><div class="tri">'+bars([['',acc[j]]])+'</div>').join('')+'</div>'}
+function renderFreeze(F){const wd=B.worlds.worlds,rw=B.worlds.resolution_window;
+ $('frz').innerHTML='<p>Đóng băng lúc <b>'+esc(F.frozen_at)+'</b>.</p><p class="mono">predictions sha256 '+esc(F.sha256)+'<br>bundle sha256 '+esc(P.bundle_sha256)+'</p><p>Cửa sổ phân xử từ '+esc(rw.start)+' đến '+esc(rw.end)+', đóng sớm '+esc(rw.early_close)+'. Thế giới được chọn là thế giới nghiêm trọng nhất có tiêu chí được thỏa.</p><table class="mini"><thead><tr><th>Thế giới</th><th>Phân xử là đúng nếu</th></tr></thead><tbody>'+wd.map(w=>'<tr><td>'+esc(w.id)+'</td><td>'+esc(w.resolves_if)+'</td></tr>').join('')+'</tbody></table><p class="note">Chấm điểm bằng Brier đa lớp: lệnh <span class="mono">python3 tools/engine.py score W?</span>. Cổng G5 từ chối chấm nếu gói dữ liệu khác gói đã đóng băng.</p>'}
+function renderIssues(){const items=[];P.blind_labelers.forEach(n=>(LBL[n].flags||[]).forEach(f=>items.push(LBL[n].labeler+': '+f)));
+ items.push('Hai người gán nhãn dùng chung một mô hình nền. Độ lệch thấp giữa họ không chứng minh độ tin cậy cao.');
+ items.push('Mốc đóng băng dựa trên git cục bộ và thời điểm công bố trang. Muốn có bằng chứng bên ngoài, cần đẩy commit lên một repo công khai.');
+ items.push('Bài gốc trên X không chụp được do bị chặn. Các sự kiện ấy bị pha loãng thêm 0,8 hoặc dựa vào báo thứ cấp.');
+ $('iss').innerHTML=items.map(t=>'<li>'+esc(t)+'</li>').join('')}
+let tm;document.addEventListener('input',e=>{const a=e.target.dataset.a;if(a){cand[a]=+e.target.value;$('v-'+a).textContent=Math.round(cand[a]*100)+'%';clearTimeout(tm);tm=setTimeout(renderLive,80)}});
+document.addEventListener('change',e=>{const s=e.target.dataset.s;if(s!==undefined){SIGNS[+s].on=e.target.checked;renderLive()}});
+$('reset').addEventListener('click',()=>{SIGNS.forEach(s=>s.on=false);initSandbox();renderLive()});
+Promise.all([fetch('data/bundle.json').then(r=>r.json()),fetch('data/freeze.json').then(r=>r.json())]).then(([b,F])=>{
+ B=b;EV=b.events.events;ACT=Object.fromEntries(b.actors.actors.map(a=>[a.id,a]));LBL=b.labels;P=b.predictions;
+ $('footnote').textContent='Dữ liệu chốt '+b.events.data_cutoff+'. '+EV.length+' sự kiện, '+b.manifest.captures.length+' bản chụp, '+P.blind_labelers.length+' bộ nhãn mù.';
+ renderFrozen();initSandbox();renderLive();renderFreeze(F);renderIssues();
+}).catch(err=>{$('finding').textContent='Không nạp được nguồn sự thật';$('kpis').innerHTML='<div class="err wide">'+esc(err.message)+'</div>'});
+}
+</script>
+</body>
+</html>

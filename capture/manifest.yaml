@@ -1,0 +1,155 @@
+version: 1
+captures:
+- id: C01
+  url: https://cirg.org/
+  captured_at: '2026-11-30T06:31:00Z'
+  method: curl raw
+  status: ok
+  files:
+  - name: C01.headers
+    bytes: 712
+    sha256: 241063a5f214a5ae992ac55def1524fe13b7068fb14a137178a0700f97700287
+  - name: C01.html
+    bytes: 8062
+    sha256: 85ee82bbe614f9d10bdf6f728da517401ad5852b741d99ac70531230e7ff4f1a
+- id: C02
+  url: https://cirg.org/statements/1/
+  captured_at: '2026-11-30T06:31:00Z'
+  method: curl raw
+  status: ok
+  files:
+  - name: C02.headers
+    bytes: 710
+    sha256: 52e5b80d3ed63cc55991637fdc43549a375b61203e92ad73e25fcef518ad45ac
+  - name: C02.html
+    bytes: 3086
+    sha256: 596b0fff01a2a43b0f3b5f21cffbcd7253d13d191902f6c6ea14b78b0cbbb615
+- id: C03
+  url: https://latticefrontier.org/
+  captured_at: '2026-11-30T06:31:00Z'
+  method: curl raw
+  status: ok
+  files:
+  - name: C03.headers
+    bytes: 702
+    sha256: f658cb08ed8730f1147f39aad0fdfeabfc93590c127f63a1c3974bc9f9c0e024
+  - name: C03.html
+    bytes: 140157
+    sha256: 281fa947449cf918e69082396c4a96167de38655b824d60fb05230869f1d408c
+- id: C04
+  url: https://scottaaronson.blog/?p=10387
+  captured_at: '2026-11-30T06:31:00Z'
+  method: curl raw
+  status: ok
+  files:
+  - name: C04.headers
+    bytes: 827
+    sha256: 33745d50718668d0046dc304907914904ed55bf887be02f55de18af122dc2d22
+  - name: C04.html
+    bytes: 109499
+    sha256: d7b463564ac3513f9b14fdaadcdc15acb19bcb33dbc795db186b4c87632bcea5
+- id: C05
+  url: https://scottaaronson.blog/?p=10379
+  captured_at: '2026-11-30T06:31:00Z'
+  method: curl raw
+  status: ok
+  files:
+  - name: C05.headers
+    bytes: 823
+    sha256: bdee1294da5b457c7e0b447a2ecfd916f6c8837b85200575bd1b66957921b49d
+  - name: C05.html
+    bytes: 269460
+    sha256: 70e49f0308e734becd868d12731f46f26496a137ec8072c0a07e46b37a830ddd
+- id: C06
+  url: https://scottaaronson.blog/?p=10362
+  captured_at: '2026-11-30T06:31:00Z'
+  method: curl raw
+  status: ok
+  files:
+  - name: C06.headers
+    bytes: 825
+    sha256: 4bc325f9f16144194a0e309cf72c1eb094549b744c29a1cc8e9f65d60750c0cf
+  - name: C06.html
+    bytes: 109055
+    sha256: c4fdce20cadf739810ecd3eab545cd884382b81afa635f84f6c737f66f1a6735
+- id: C07
+  url: https://officechai.com/ai/mit-workshop-panel-titled-understanding-the-anthropic-results-was-quietly-renamed-discussion-fuelling-rumours-of-an-ai-cryptography-breakthrough/
+  captured_at: '2026-11-30T06:31:00Z'
+  method: curl raw
+  status: ok
+  files:
+  - name: C07.headers
+    bytes: 641
+    sha256: b03f8ee1088faff3aee3467ba6cd4aa964e20abe9285d2b3daa808af4f90ab77
+  - name: C07.html
+    bytes: 274806
+    sha256: 35de79305f568533e3f25500a0ad789ac979554ef5aaf0cab1de87340e38d02d
+- id: C08
+  url: https://www.tokenpost.com/news/technology/64654
+  captured_at: '2026-11-30T06:31:00Z'
+  method: curl raw
+  status: ok
+  files:
+  - name: C08.headers
+    bytes: 779
+    sha256: 9ba4fbe3880c43d2268dc46218e344c7a7f2314d860e823457a341526c87fb8d
+  - name: C08.html
+    bytes: 28153
+    sha256: 3b9ba797e5d2d9dba84af717fbec9391cab862439aa8994776c651f7e3f56a89
+- id: C09
+  url: https://www.nacionale.com/en/articles/did-anthropic-break-encryption-steve-weis-cirg-post-not-announcement
+  captured_at: '2026-11-30T06:31:00Z'
+  method: curl raw
+  status: 'blocked: trang chặn Cloudflare, không dùng'
+  files:
+  - name: C09.headers
+    bytes: 2296
+    sha256: 182c99207b22367e5eef81b224fa133ca8f0955159666b87ffa81cbe0ca6a4ba
+  - name: C09.html
+    bytes: 5743
+    sha256: 2fd87f6f1d3bd7c799e3cff75d6179c56e14e93235e705bb87664510cd13e809
+- id: C10
+  url: https://pressinsider.com/technology/bank-of-england-ai-quantum-encryption-risk/
+  captured_at: '2026-11-30T06:31:00Z'
+  method: curl raw
+  status: ok
+  files:
+  - name: C10.headers
+    bytes: 573
+    sha256: 68260610aeede882d1aa44cb38d83a128547b76aadbdb6805732ad6849b8af13
+  - name: C10.html
+    bytes: 104855
+    sha256: 40af259d381e3fa19b4c9ee834070197b4ddb9634d6d09265efc291b20a6d551
+- id: C11
+  url: https://en.wikipedia.org/wiki/RSA_numbers
+  captured_at: '2026-11-30T06:31:00Z'
+  method: curl raw
+  status: ok
+  files:
+  - name: C11.headers
+    bytes: 9490
+    sha256: 0e73edbd33c60e4a610d0e5f06e1045e081d3a923fc0dcdc2f007c62d410e4eb
+  - name: C11.html
+    bytes: 382153
+    sha256: ac75aebc834475dfe0a6ed98b85d5f15ead236e1ab7ac49900877567d66625ab
+- id: C12
+  url: https://digg.com/ai/svwxs8s4
+  captured_at: '2026-11-30T06:31:00Z'
+  method: curl raw
+  status: ok
+  files:
+  - name: C12.headers
+    bytes: 985
+    sha256: 7d0cddf98d79fab7c80aa6b7a38839e67b530b3c8e6d2c42a5997c2610fd3911
+  - name: C12.html
+    bytes: 362786
+    sha256: b888ab42eb81d6b88dd44b04c52528799e2ae03c7771a97942c5512d1dbe7e70
+- id: C13
+  url: https://github.com/zkpstandard/latticefrontier (git log -p sau khi clone)
+  captured_at: '2026-11-30T06:31:00Z'
+  method: git clone
+  status: ok
+  files:
+  - name: C13_latticefrontier_gitlog.txt
+    bytes: 162749
+    sha256: be19707c76442b44f1838aa4346af68336945bc85b50f80361d4c7c2f125ca25

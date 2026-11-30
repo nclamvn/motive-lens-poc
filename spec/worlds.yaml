@@ -1,0 +1,34 @@
+# Bộ thế giới đóng băng. Không sửa sau khi đã đóng băng dự báo.
+# Quy tắc phân xử: thế giới được chọn là thế giới NGHIÊM TRỌNG NHẤT có tiêu chí được thỏa
+# trong cửa sổ phân xử. Nếu không tiêu chí nào từ W1 đến W4 được thỏa, chọn W0.
+version: 1
+resolution_window:
+  start: 2026-11-30
+  end: 2027-01-31
+  early_close: "14 ngày sau tuyên bố số 1 của CIRG, nếu tuyên bố ấy ra trước 2027-01-17"
+resolution_sources:
+  - "Tuyên bố của CIRG tại cirg.org/statements/"
+  - "Bài nghiên cứu hoặc thông báo chính thức của Anthropic, OpenAI, Google DeepMind"
+  - "Thông báo của NIST về chuẩn hậu lượng tử"
+  - "Bản thảo công khai trên IACR ePrint hoặc arXiv được ít nhất một thành viên CIRG xác nhận"
+worlds:
+  - id: W0
+    name: "Chỉ là ồn ào"
+    definition: "Không có kết quả thám mã mới nào được công bố. Phiên Anthropic results tại hội thảo nói về kết quả đã công bố trước đó, như tấn công HAWK tháng 7/2026."
+    resolves_if: "Hết cửa sổ phân xử mà không tiêu chí nào từ W1 đến W4 được thỏa."
+  - id: W1
+    name: "Lý thuyết cổ điển"
+    definition: "Một kết quả mới, chưa công bố trước 30/11/2026, về thám mã cổ điển trên bài toán lưới hoặc bài toán liên quan, không làm tham số chuẩn đang dùng rơi dưới mức an toàn tuyên bố."
+    resolves_if: "Có kết quả cổ điển mới được công bố, và NIST không khuyến nghị đổi tham số ML-KEM, ML-DSA."
+  - id: W2
+    name: "Lượng tử lên lưới"
+    definition: "Một thuật toán lượng tử mới cho bài toán lưới có cấu trúc, như Ring-LWE, Module-LWE hoặc lưới lý tưởng, nhanh hơn đáng kể so với hiểu biết trước đó. Chưa chạy được trên máy lượng tử hiện có."
+    resolves_if: "Có công bố thuật toán lượng tử như trên, và không có tấn công cổ điển nào thỏa W3."
+  - id: W3
+    name: "PQC lung lay"
+    definition: "Một tấn công cổ điển làm bộ tham số đã chuẩn hóa của mật mã hậu lượng tử, như ML-KEM hoặc ML-DSA, rơi dưới mức an toàn tuyên bố."
+    resolves_if: "NIST hoặc tác giả lược đồ thừa nhận cần đổi tham số, hoặc CIRG xác nhận mức an toàn giảm dưới hạng tuyên bố."
+  - id: W4
+    name: "Phá thực tế"
+    definition: "RSA-2048, ECC P-256 hoặc secp256k1 đang triển khai bị phá trong thực tế."
+    resolves_if: "Có người công bố thừa số của một modulus RSA-2048 do bên thứ ba chọn, hoặc chữ ký giả mạo trên khóa ECC 256 bit có thật, được xác minh độc lập."

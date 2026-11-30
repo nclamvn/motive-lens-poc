@@ -1,0 +1,21 @@
+{
+  "labeler": "ten-nguoi-gan-nhan",
+  "variant": "mo-ta-ngan-de-bai",
+  "blind": true,
+  "submitted_at": "YYYY-MM-DDTHH:MM:SSZ",
+  "priors": {"W0": 0.2, "W1": 0.2, "W2": 0.2, "W3": 0.2, "W4": 0.2, "reason": "mot cau ly do"},
+  "candor": {
+    "aaronson": {"c": 0.5, "reason": "dong co chinh"},
+    "cirg": {"c": 0.5, "reason": ""},
+    "lab": {"c": 0.5, "reason": ""},
+    "official": {"c": 0.5, "reason": ""},
+    "research": {"c": 0.5, "reason": ""},
+    "pundit": {"c": 0.5, "reason": ""},
+    "rumor": {"c": 0.5, "reason": ""},
+    "world": {"c": 0.5, "reason": ""}
+  },
+  "events": {
+    "E01": {"T": [0.5, 0.5, 0.5, 0.5, 0.5], "reason": "dieu su kien that su cho biet"}
+  },
+  "flags": []
+}
