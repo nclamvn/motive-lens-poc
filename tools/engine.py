@@ -53,7 +53,10 @@ def gates(b, base=ROOT):
             errs.append(f"G2 {tag} tầng P nhưng không có bản chụp raw dùng được")
         for c in e.get("capture", []):
             if c not in caps: errs.append(f"G3 {tag} tham chiếu bản chụp không có: {c}")
-    for c in b["manifest"]["captures"]:
+    rawdir = os.path.join(base, "capture", "raw")
+    if not os.path.isdir(rawdir):
+        print("G3 cảnh báo: không có capture/raw (bản công khai). Bỏ qua kiểm SHA-256 của bản chụp.")
+    for c in (b["manifest"]["captures"] if os.path.isdir(rawdir) else []):
         for f in c["files"]:
             fp = os.path.join(base, "capture", "raw", f["name"])
             if not os.path.exists(fp):

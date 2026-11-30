@@ -33,7 +33,7 @@ tests = [
  ("G1 tác nhân lạ", edit_events(lambda e: e[0].update(actor='ai_do')), "G1"),
  ("G1 tầng sai", edit_events(lambda e: e[0].update(tier='Z')), "G1"),
  ("G2 tầng P không bản chụp", edit_events(lambda e: e[3].update(capture=[])), "G2"),
- ("G3 drift bản chụp", drift, "G3 drift"),
+ *([("G3 drift bản chụp", drift, "G3 drift")] if os.path.isdir(os.path.join(engine.ROOT, 'capture/raw')) else []),
  ("G4 prior lệch", edit_label(lambda j: j['priors'].update(W0=0.9)), "G4"),
  ("G4 thiếu lý do", edit_label(lambda j: j['events']['E07'].update(reason='ngắn')), "G4"),
  ("G4 T ngoài khoảng", edit_label(lambda j: j['events']['E07'].update(T=[0, .5, .5, .5, .5])), "G4"),
