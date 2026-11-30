@@ -204,6 +204,10 @@ def main():
         now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         out["frozen_at"] = now
         os.makedirs(p("freeze"), exist_ok=True)
+        core = {k: b[k] for k in ("worlds", "actors", "events", "manifest", "labels")}
+        bf = f"bundle_{now.replace(':', '')}.json"
+        json.dump(core, open(p("freeze", bf), "w"), ensure_ascii=False, sort_keys=True, default=str)
+        out["bundle_file"] = bf
         fp = p("freeze", f"predictions_{now.replace(':', '')}.json")
         txt = json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True)
         open(fp, "w").write(txt)
@@ -212,10 +216,12 @@ def main():
         print("Đóng băng:", os.path.basename(fp), "sha256", h)
     if cmd == "score":
         truth = sys.argv[2]
-        fz = sorted(glob.glob(p("freeze", "predictions_*.json")))[0]
+        fzs = sorted(glob.glob(p("freeze", "predictions_*.json")))
+        fz = fzs[int(sys.argv[3]) - 1] if len(sys.argv) > 3 else fzs[0]
         out = json.load(open(fz))
-        if out["bundle_sha256"] != bundle_hash(b):
-            raise GateError("G5 gói dữ liệu hiện tại khác gói đã đóng băng. Dừng.")
+        bf = p("freeze", out.get("bundle_file", "bundle_r1.json"))
+        if hashlib.sha256(open(bf, "rb").read()).hexdigest() != out["bundle_sha256"]:
+            raise GateError("G5 gói đã lưu không khớp hash ghi trong bản đóng băng. Dừng.")
         e = out["ensemble"]
         print("Thế giới thật:", truth, "| bản đóng băng", os.path.basename(fz))
         for k in ("motive", "literal", "prior"):

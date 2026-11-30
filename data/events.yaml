@@ -1,234 +1,340 @@
-# Sổ sự kiện. Chỉ ghi điều đã xảy ra, không ghi diễn giải.
-# value  = điều kiểm được: ai đã nói hoặc làm gì.
-# claim  = nội dung mà tác nhân khẳng định, có thể đúng hoặc sai.
-# Tầng nguồn theo spec/STANDARDS.md mục 2.
 version: 1
-data_cutoff: "2026-11-30T06:30:00Z"
+data_cutoff: '2026-11-30T07:10:00Z'
 events:
-  - id: E01
-    date: "2026-11-15"
-    actor: rumor
-    kind: say
-    value: "Một tài khoản X (@stillibr) đăng rằng nghe tin crypto bán tháo vì một frontier lab đã phá ECDSA."
-    claim: "Một lab AI đã phá ECDSA."
-    tier: X
-    tier_reason: "Tài khoản ẩn danh, nói rõ là nghe đồn, không nêu nguồn."
-    url: "https://x.com/intangiblecoins/status/2126856274004353453"
-    capture: []
-    capture_status: uncaptured
-    capture_note: "X chặn công cụ thu thập. Nội dung biết qua dòng thời gian của Alex Thorn."
-  - id: E02
-    date: "2026-11-20"
-    actor: research
-    kind: say
-    value: "Anthony Leverrier hỏi trên X có ai nghe tin Anthropic có tấn công lên Ring-LWE; ngày 22/11 cập nhật rằng nghe nói đó là tấn công lượng tử."
-    claim: "Anthropic có một tấn công, có thể là lượng tử, lên Ring-LWE."
-    tier: H
-    tier_reason: "Người nói có danh tính và chuyên môn, nhưng nội dung là nghe kể."
-    url: "https://x.com/letonyo/status/2124535989779505271"
-    capture: []
-    capture_status: uncaptured
-    capture_note: "X chặn công cụ thu thập. Nội dung đọc qua kết quả tìm kiếm."
-  - id: E03
-    date: "2026-11-21"
-    actor: rumor
-    kind: say
-    value: "Tài khoản X @xenoimpulse chuyển lời một người bạn rằng người gần các lab đang ám chỉ một thuật toán phân tích thừa số thời gian đa thức sắp xong. Khoảng 2,6 triệu lượt xem."
-    claim: "Một lab sắp có thuật toán phân tích thừa số thời gian đa thức."
-    tier: X
-    tier_reason: "Chuyển lời qua hai lớp người, không nguồn."
-    url: "https://x.com/intangiblecoins/status/2126856274004353453"
-    capture: []
-    capture_status: uncaptured
-    capture_note: "Biết qua dòng thời gian của Alex Thorn."
-  - id: E04
-    date: "2026-11-24"
-    actor: aaronson
-    kind: say
-    value: "Aaronson viết bình luận số 23 nói đã nghe rất nhiều tin đồn các lab có Factoring in P; sau đó gạch ngang bình luận và thêm ghi chú đề nghị không trích ông như nguồn xác nhận, rằng điều ông gần như chắc chắn còn kém xa mức đó."
-    claim: "Điều Aaronson chắc chắn kém xa Factoring in P."
-    tier: P
-    tier_reason: "Chính tác nhân viết, bản gốc đã chụp, có thẻ strike trong HTML."
-    url: "https://scottaaronson.blog/?p=10362"
-    capture: [C06]
-    capture_status: raw
-  - id: E05
-    date: "2026-11-25"
-    actor: aaronson
-    kind: say
-    value: "Aaronson viết rằng ông gần như chắc chắn các lab đang giữ một hoặc vài kết quả lớn về mật mã nhưng kém chắc chắn hơn nhiều về bản chất của chúng."
-    claim: "Các lab đang giữ kết quả mật mã chưa công bố."
-    tier: P
-    tier_reason: "Chính tác nhân viết, bản gốc đã chụp."
-    url: "https://scottaaronson.blog/?p=10379"
-    capture: [C05]
-    capture_status: raw
-  - id: E06
-    date: "2026-11-26"
-    actor: official
-    kind: say
-    value: "Thống đốc Ngân hàng Anh Andrew Bailey nói với Financial Times rằng mô hình AI chưa phát hành đã gây lo ngại về mã hóa và các nhà phát triển đúng khi thận trọng phát hành; ông không mô tả năng lực cụ thể."
-    claim: "Mô hình chưa phát hành có năng lực đáng lo về mã hóa."
-    tier: S
-    tier_reason: "Báo thứ cấp thuật lại phỏng vấn FT; bản FT không chụp được."
-    url: "https://pressinsider.com/technology/bank-of-england-ai-quantum-encryption-risk/"
-    capture: [C10]
-    capture_status: raw
-  - id: E07
-    date: "2026-11-27"
-    actor: aaronson
-    kind: say
-    value: "Aaronson viết rằng ông có thông tin cụ thể là các lab sắp công bố một đột phá lớn về thám mã lý thuyết, sẽ không gây nguy hiểm tức thời cho hệ mật mã đang triển khai; về các vụ phá nguy hiểm hơn ông chỉ nghe đồn, không có thông tin cụ thể."
-    claim: "Sắp có đột phá thám mã lý thuyết, không nguy hiểm tức thời."
-    tier: P
-    tier_reason: "Chính tác nhân viết, bản gốc đã chụp."
-    url: "https://scottaaronson.blog/?p=10387"
-    capture: [C04]
-    capture_status: raw
-  - id: E08
-    date: "2026-11-16"
-    time_utc: "15:20"
-    actor: cirg
-    kind: act
-    value: "Commit 3c054e8 của Giacomo Fenzi trong repo zkpstandard/latticefrontier đổi phiên 12:00 ngày 17/11 từ To be announced thành Understanding the Anthropic results, vào sáng ngày đầu hội thảo."
-    claim: null
-    tier: P
-    tier_reason: "Bản ghi gốc trong lịch sử git đã clone."
-    url: "https://github.com/zkpstandard/latticefrontier/commit/3c054e8e60595ffbedf33b7a9bed03ef5a61f35f"
-    capture: [C13]
-    capture_status: raw
-  - id: E09
-    date: "2026-11-16"
-    actor: official
-    kind: act
-    value: "Ray Perlner và Yi-Kai Liu của NIST ngồi panel Public Perception and Responsible (Non)Disclosure tại hội thảo kín Lattice Frontier ở MIT CSAIL."
-    claim: null
-    tier: P
-    tier_reason: "Chương trình hội thảo đã chụp."
-    url: "https://latticefrontier.org/"
-    capture: [C03]
-    capture_status: raw
-  - id: E10
-    date: "2026-11-17"
-    actor: cirg
-    kind: act
-    value: "Dan Boneh trình bày prompt talk về thuật toán lượng tử cho lưới tại hội thảo."
-    claim: null
-    tier: P
-    tier_reason: "Chương trình hội thảo đã chụp."
-    url: "https://latticefrontier.org/"
-    capture: [C03]
-    capture_status: raw
-  - id: E11
-    date: "2026-11-29"
-    actor: cirg
-    kind: act
-    value: "Trang cirg.org xuất hiện với 21 thành viên, nhiệm vụ tư vấn cách công bố một vụ phá mã; tuyên bố số 1 ghi This statement has not been published yet."
-    claim: null
-    tier: P
-    tier_reason: "Trang gốc và trang tuyên bố đã chụp."
-    url: "https://cirg.org/"
-    capture: [C01, C02]
-    capture_status: raw
-  - id: E12
-    date: "2026-11-29"
-    actor: cirg
-    kind: act
-    value: "Danh sách CIRG có tám chuyên gia mật mã lưới; không có đại diện NIST, CISA, hãng trình duyệt hay dự án hạ tầng mật mã như OpenSSL; 14 trong 21 người có tên trong chương trình hội thảo Lattice Frontier."
-    claim: null
-    tier: P
-    tier_reason: "Suy trực tiếp từ hai trang gốc đã chụp; phân loại chuyên môn là của người lập sổ."
-    url: "https://cirg.org/"
-    capture: [C01, C03]
-    capture_status: raw
-  - id: E13
-    date: "2026-11-29"
-    actor: lab
-    kind: say
-    value: "Steve Weis nói CIRG là nhóm rà soát độc lập, không phải nhóm của Anthropic, và bài chia sẻ link của ông không phải thông báo hay lời úp mở có chủ đích."
-    claim: "CIRG độc lập với Anthropic; bài đăng không phải thông báo."
-    tier: S
-    tier_reason: "Báo thứ cấp trích lời; bài gốc trên X không chụp được."
-    url: "https://officechai.com/ai/mit-workshop-panel-titled-understanding-the-anthropic-results-was-quietly-renamed-discussion-fuelling-rumours-of-an-ai-cryptography-breakthrough/"
-    capture: [C07]
-    capture_status: raw
-    capture_note: "Bản chụp nacionale.com (C09) chỉ nhận được trang chặn Cloudflare, không dùng."
-  - id: E14
-    date: "2026-11-29"
-    time_utc: "14:00"
-    actor: cirg
-    kind: say
-    value: "Vinod Vaikuntanathan đăng chuỗi bài trên X: một số lời đồn về chuyện lab AI phá mật mã bị thổi phồng, một số sai hoàn toàn; kêu gọi dùng mô hình mạnh nhất tấn công các primitive đang triển khai ở quy mô hàng nghìn agent, coi mật mã là hàng hóa công, chuẩn bị phương án B và C."
-    claim: "Một số lời đồn sai hoàn toàn."
-    tier: S
-    tier_reason: "Báo thứ cấp trích lời; bài gốc trên X không chụp được."
-    url: "https://www.tokenpost.com/news/technology/64654"
-    capture: [C07, C08]
-    capture_status: raw
-  - id: E15
-    date: "2026-11-29"
-    time_utc: "15:33"
-    actor: cirg
-    kind: act
-    value: "Commit fc671dd của Giacomo Fenzi đổi tên phiên Understanding the Anthropic results thành Discussion, commit message là ckpt; khoảng 90 phút sau chuỗi bài của Vaikuntanathan."
-    claim: null
-    tier: P
-    tier_reason: "Bản ghi gốc trong lịch sử git đã clone."
-    url: "https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3"
-    capture: [C13]
-    capture_status: raw
-  - id: E16
-    date: "2026-11-29"
-    actor: pundit
-    kind: say
-    value: "Andrew Curran đăng trên X rằng Anthropic có đột phá lớn về thám mã lý thuyết, trình bày tại hội thảo ngày 17/11; ông tự diễn giải là bước tiến về thám mã lưới chưa có tấn công thực tế."
-    claim: "Anthropic có đột phá thám mã lý thuyết, có lẽ về lưới."
-    tier: S
-    tier_reason: "Bài gốc trên X không chụp được; các báo và Digg thuật lại. Phần chương trình hội thảo của ông đã được kiểm độc lập ở E08."
-    url: "https://x.com/AndrewCurran_/status/2127127873802911864"
-    capture: [C07, C12]
-    capture_status: raw
-  - id: E17
-    date: "2026-11-29"
-    actor: cirg
-    kind: say
-    value: "Ryan Williams, thành viên CIRG, nói ông rất hoài nghi rằng một kết quả AI phá được mật mã sẽ được chứng minh trong thời gian gần."
-    claim: "Khó có kết quả phá mật mã được chứng minh sớm."
-    tier: S
-    tier_reason: "Báo thứ cấp tổng hợp lời ông; bản gốc không chụp được."
-    url: "https://www.tokenpost.com/news/technology/64654"
-    capture: [C08]
-    capture_status: raw
-  - id: E18
-    date: "2026-11-29"
-    actor: rumor
-    kind: say
-    value: "Elon Musk nói đã nghe vài người kể về chuyện AI phá RSA-2048."
-    claim: "Một lab đã phá RSA-2048."
-    tier: X
-    tier_reason: "Người nói có danh tính nhưng chuyển lời không nêu nguồn, không chi tiết."
-    url: "https://digg.com/ai/svwxs8s4"
-    capture: [C07, C12]
-    capture_status: raw
-  - id: E19
-    date: "2026-11-30"
-    actor: lab
-    kind: act
-    value: "Đến thời điểm chốt dữ liệu, Anthropic chưa ra tuyên bố nào về tin đồn, về CIRG hay về hội thảo."
-    claim: null
-    tier: S
-    tier_reason: "Quan sát vắng mặt, dựa trên tìm kiếm và nhiều bài báo cùng ghi nhận; vắng mặt luôn kém chắc hơn hiện diện."
-    url: "https://officechai.com/ai/mit-workshop-panel-titled-understanding-the-anthropic-results-was-quietly-renamed-discussion-fuelling-rumours-of-an-ai-cryptography-breakthrough/"
-    capture: [C07]
-    capture_status: raw
-  - id: E20
-    date: "2026-11-30"
-    actor: world
-    kind: act
-    value: "Chưa ai công bố thừa số của RSA-1024 hay RSA-2048; số RSA lớn nhất đã phân tích công khai là RSA-896."
-    claim: null
-    tier: P
-    tier_reason: "Bảng RSA numbers đã chụp; vắng mặt của thừa số là điều ai cũng kiểm được."
-    url: "https://en.wikipedia.org/wiki/RSA_numbers"
-    capture: [C11]
-    capture_status: raw
+- id: E01
+  date: '2026-11-15'
+  actor: rumor
+  kind: say
+  value: Một tài khoản X (@stillibr) đăng rằng nghe tin crypto bán tháo vì một frontier
+    lab đã phá ECDSA.
+  claim: Một lab AI đã phá ECDSA.
+  tier: X
+  tier_reason: Tài khoản ẩn danh, nói rõ là nghe đồn, không nêu nguồn.
+  url: https://x.com/intangiblecoins/status/2126856274004353453
+  capture: []
+  capture_status: uncaptured
+  capture_note: X chặn công cụ thu thập. Nội dung biết qua dòng thời gian của Alex
+    Thorn.
+- id: E02
+  date: '2026-11-20'
+  actor: research
+  kind: say
+  value: Anthony Leverrier hỏi trên X có ai nghe tin Anthropic có tấn công lên Ring-LWE;
+    ngày 22/11 cập nhật rằng nghe nói đó là tấn công lượng tử.
+  claim: Anthropic có một tấn công, có thể là lượng tử, lên Ring-LWE.
+  tier: H
+  tier_reason: Người nói có danh tính và chuyên môn, nhưng nội dung là nghe kể.
+  url: https://x.com/letonyo/status/2124535989779505271
+  capture: []
+  capture_status: uncaptured
+  capture_note: X chặn công cụ thu thập. Nội dung đọc qua kết quả tìm kiếm.
+- id: E03
+  date: '2026-11-21'
+  actor: rumor
+  kind: say
+  value: Tài khoản X @xenoimpulse chuyển lời một người bạn rằng người gần các lab
+    đang ám chỉ một thuật toán phân tích thừa số thời gian đa thức sắp xong. Khoảng
+    2,6 triệu lượt xem.
+  claim: Một lab sắp có thuật toán phân tích thừa số thời gian đa thức.
+  tier: X
+  tier_reason: Chuyển lời qua hai lớp người, không nguồn.
+  url: https://x.com/intangiblecoins/status/2126856274004353453
+  capture: []
+  capture_status: uncaptured
+  capture_note: Biết qua dòng thời gian của Alex Thorn.
+- id: E04
+  date: '2026-11-24'
+  actor: aaronson
+  kind: say
+  value: Aaronson viết bình luận số 23 nói đã nghe rất nhiều tin đồn các lab có Factoring
+    in P; sau đó gạch ngang bình luận và thêm ghi chú đề nghị không trích ông như
+    nguồn xác nhận, rằng điều ông gần như chắc chắn còn kém xa mức đó.
+  claim: Điều Aaronson chắc chắn kém xa Factoring in P.
+  tier: P
+  tier_reason: Chính tác nhân viết, bản gốc đã chụp, có thẻ strike trong HTML.
+  url: https://scottaaronson.blog/?p=10362
+  capture:
+  - C06
+  capture_status: raw
+- id: E05
+  date: '2026-11-25'
+  actor: aaronson
+  kind: say
+  value: Aaronson viết rằng ông gần như chắc chắn các lab đang giữ một hoặc vài kết
+    quả lớn về mật mã nhưng kém chắc chắn hơn nhiều về bản chất của chúng.
+  claim: Các lab đang giữ kết quả mật mã chưa công bố.
+  tier: P
+  tier_reason: Chính tác nhân viết, bản gốc đã chụp.
+  url: https://scottaaronson.blog/?p=10379
+  capture:
+  - C05
+  capture_status: raw
+- id: E06
+  date: '2026-11-26'
+  actor: official
+  kind: say
+  value: Thống đốc Ngân hàng Anh Andrew Bailey nói với Financial Times rằng mô hình
+    AI chưa phát hành đã gây lo ngại về mã hóa và các nhà phát triển đúng khi thận
+    trọng phát hành; ông không mô tả năng lực cụ thể.
+  claim: Mô hình chưa phát hành có năng lực đáng lo về mã hóa.
+  tier: S
+  tier_reason: Báo thứ cấp thuật lại phỏng vấn FT; bản FT không chụp được.
+  url: https://pressinsider.com/technology/bank-of-england-ai-quantum-encryption-risk/
+  capture:
+  - C10
+  capture_status: raw
+- id: E07
+  date: '2026-11-27'
+  actor: aaronson
+  kind: say
+  value: Aaronson viết rằng ông có thông tin cụ thể là các lab sắp công bố một đột
+    phá lớn về thám mã lý thuyết, sẽ không gây nguy hiểm tức thời cho hệ mật mã đang
+    triển khai; về các vụ phá nguy hiểm hơn ông chỉ nghe đồn, không có thông tin cụ
+    thể.
+  claim: Sắp có đột phá thám mã lý thuyết, không nguy hiểm tức thời.
+  tier: P
+  tier_reason: Chính tác nhân viết, bản gốc đã chụp.
+  url: https://scottaaronson.blog/?p=10387
+  capture:
+  - C04
+  capture_status: raw
+- id: E08
+  date: '2026-11-16'
+  time_utc: '15:20'
+  actor: cirg
+  kind: act
+  value: Commit 3c054e8 của Giacomo Fenzi trong repo zkpstandard/latticefrontier đổi
+    phiên 12:00 ngày 17/11 từ To be announced thành Understanding the Anthropic results,
+    vào sáng ngày đầu hội thảo.
+  claim: null
+  tier: P
+  tier_reason: Bản ghi gốc trong lịch sử git đã clone.
+  url: https://github.com/zkpstandard/latticefrontier/commit/3c054e8e60595ffbedf33b7a9bed03ef5a61f35f
+  capture:
+  - C13
+  capture_status: raw
+- id: E09
+  date: '2026-11-16'
+  actor: official
+  kind: act
+  value: Ray Perlner và Yi-Kai Liu của NIST ngồi panel Public Perception and Responsible
+    (Non)Disclosure tại hội thảo kín Lattice Frontier ở MIT CSAIL.
+  claim: null
+  tier: P
+  tier_reason: Chương trình hội thảo đã chụp.
+  url: https://latticefrontier.org/
+  capture:
+  - C03
+  capture_status: raw
+- id: E10
+  date: '2026-11-17'
+  actor: cirg
+  kind: act
+  value: Dan Boneh trình bày prompt talk về thuật toán lượng tử cho lưới tại hội thảo.
+  claim: null
+  tier: P
+  tier_reason: Chương trình hội thảo đã chụp.
+  url: https://latticefrontier.org/
+  capture:
+  - C03
+  capture_status: raw
+- id: E11
+  date: '2026-11-29'
+  actor: cirg
+  kind: act
+  value: Trang cirg.org xuất hiện với 21 thành viên, nhiệm vụ tư vấn cách công bố
+    một vụ phá mã; tuyên bố số 1 ghi This statement has not been published yet.
+  claim: null
+  tier: P
+  tier_reason: Trang gốc và trang tuyên bố đã chụp.
+  url: https://cirg.org/
+  capture:
+  - C01
+  - C02
+  capture_status: raw
+- id: E12
+  date: '2026-11-29'
+  actor: cirg
+  kind: act
+  value: Danh sách CIRG có tám chuyên gia mật mã lưới; không có đại diện NIST, CISA,
+    hãng trình duyệt hay dự án hạ tầng mật mã như OpenSSL; 14 trong 21 người có tên
+    trong chương trình hội thảo Lattice Frontier.
+  claim: null
+  tier: P
+  tier_reason: Suy trực tiếp từ hai trang gốc đã chụp; phân loại chuyên môn là của
+    người lập sổ.
+  url: https://cirg.org/
+  capture:
+  - C01
+  - C03
+  capture_status: raw
+- id: E13
+  date: '2026-11-29'
+  actor: lab
+  kind: say
+  value: Steve Weis nói CIRG là nhóm rà soát độc lập, không phải nhóm của Anthropic,
+    và bài chia sẻ link của ông không phải thông báo hay lời úp mở có chủ đích.
+  claim: CIRG độc lập với Anthropic; bài đăng không phải thông báo.
+  tier: S
+  tier_reason: Báo thứ cấp trích lời; bài gốc trên X không chụp được.
+  url: https://officechai.com/ai/mit-workshop-panel-titled-understanding-the-anthropic-results-was-quietly-renamed-discussion-fuelling-rumours-of-an-ai-cryptography-breakthrough/
+  capture:
+  - C07
+  capture_status: raw
+  capture_note: Bản chụp nacionale.com (C09) chỉ nhận được trang chặn Cloudflare,
+    không dùng.
+- id: E14
+  date: '2026-11-29'
+  time_utc: '14:00'
+  actor: cirg
+  kind: say
+  value: 'Vinod Vaikuntanathan đăng chuỗi bài trên X: một số lời đồn về chuyện lab
+    AI phá mật mã bị thổi phồng, một số sai hoàn toàn; kêu gọi dùng mô hình mạnh nhất
+    tấn công các primitive đang triển khai ở quy mô hàng nghìn agent, coi mật mã là
+    hàng hóa công, chuẩn bị phương án B và C.'
+  claim: Một số lời đồn sai hoàn toàn.
+  tier: S
+  tier_reason: Báo thứ cấp trích lời; bài gốc trên X không chụp được.
+  url: https://www.tokenpost.com/news/technology/64654
+  capture:
+  - C07
+  - C08
+  capture_status: raw
+- id: E15
+  date: '2026-11-29'
+  time_utc: '15:33'
+  actor: cirg
+  kind: act
+  value: Commit fc671dd của Giacomo Fenzi đổi tên phiên Understanding the Anthropic
+    results thành Discussion, commit message là ckpt; khoảng 90 phút sau chuỗi bài
+    của Vaikuntanathan.
+  claim: null
+  tier: P
+  tier_reason: Bản ghi gốc trong lịch sử git đã clone.
+  url: https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3
+  capture:
+  - C13
+  capture_status: raw
+- id: E16
+  date: '2026-11-29'
+  actor: pundit
+  kind: say
+  value: Andrew Curran đăng trên X rằng Anthropic có đột phá lớn về thám mã lý thuyết,
+    trình bày tại hội thảo ngày 17/11; ông tự diễn giải là bước tiến về thám mã lưới
+    chưa có tấn công thực tế.
+  claim: Anthropic có đột phá thám mã lý thuyết, có lẽ về lưới.
+  tier: S
+  tier_reason: Bài gốc trên X không chụp được; các báo và Digg thuật lại. Phần chương
+    trình hội thảo của ông đã được kiểm độc lập ở E08.
+  url: https://x.com/AndrewCurran_/status/2127127873802911864
+  capture:
+  - C07
+  - C12
+  capture_status: raw
+- id: E17
+  date: '2026-11-29'
+  actor: cirg
+  kind: say
+  value: Ryan Williams, thành viên CIRG, nói ông rất hoài nghi rằng một kết quả AI
+    phá được mật mã sẽ được chứng minh trong thời gian gần.
+  claim: Khó có kết quả phá mật mã được chứng minh sớm.
+  tier: S
+  tier_reason: Báo thứ cấp tổng hợp lời ông; bản gốc không chụp được.
+  url: https://www.tokenpost.com/news/technology/64654
+  capture:
+  - C08
+  capture_status: raw
+- id: E18
+  date: '2026-11-29'
+  actor: rumor
+  kind: say
+  value: Elon Musk nói đã nghe vài người kể về chuyện AI phá RSA-2048.
+  claim: Một lab đã phá RSA-2048.
+  tier: X
+  tier_reason: Người nói có danh tính nhưng chuyển lời không nêu nguồn, không chi
+    tiết.
+  url: https://digg.com/ai/svwxs8s4
+  capture:
+  - C07
+  - C12
+  capture_status: raw
+- id: E19
+  date: '2026-11-30'
+  actor: lab
+  kind: act
+  value: Đến thời điểm chốt dữ liệu, Anthropic chưa ra tuyên bố nào về tin đồn, về
+    CIRG hay về hội thảo.
+  claim: null
+  tier: S
+  tier_reason: Quan sát vắng mặt, dựa trên tìm kiếm và nhiều bài báo cùng ghi nhận;
+    vắng mặt luôn kém chắc hơn hiện diện.
+  url: https://officechai.com/ai/mit-workshop-panel-titled-understanding-the-anthropic-results-was-quietly-renamed-discussion-fuelling-rumours-of-an-ai-cryptography-breakthrough/
+  capture:
+  - C07
+  capture_status: raw
+- id: E20
+  date: '2026-11-30'
+  actor: world
+  kind: act
+  value: Chưa ai công bố thừa số của RSA-1024 hay RSA-2048; số RSA lớn nhất đã phân
+    tích công khai là RSA-896.
+  claim: null
+  tier: P
+  tier_reason: Bảng RSA numbers đã chụp; vắng mặt của thừa số là điều ai cũng kiểm
+    được.
+  url: https://en.wikipedia.org/wiki/RSA_numbers
+  capture:
+  - C11
+  capture_status: raw
+- id: E21
+  date: '2026-11-29'
+  actor: industry
+  kind: say
+  round: 2
+  value: Coinbase nói với CoinDesk rằng họ không thấy bằng chứng về mối đe dọa tức
+    thời với an ninh tiền mã hóa.
+  claim: Không có mối đe dọa tức thời với an ninh tiền mã hóa.
+  tier: S
+  tier_reason: Báo thứ cấp thuật lại; trang CoinDesk chặn công cụ chụp (Vercel checkpoint).
+  url: https://www.coindesk.com/tech/2026/11/29/top-cryptographers-form-review-group-as-rumors-swirl-over-ai-breakthroughs-in-encryption
+  capture: []
+  capture_status: uncaptured
+  capture_note: C15 nhận về trang chặn, không dùng.
+- id: E22
+  date: '2026-11-30'
+  time_utc: 07:08
+  actor: cirg
+  kind: act
+  round: 2
+  value: Khoảng 48 giờ sau khi trang cirg.org xuất hiện, tuyên bố số 1 vẫn ghi This
+    statement has not been published yet; repo hội thảo không có commit mới sau fc671dd.
+  claim: null
+  tier: P
+  tier_reason: Trang tuyên bố chụp lại lúc 07:08 UTC; lịch sử git kiểm lại cùng lúc.
+  url: https://cirg.org/statements/1/
+  capture:
+  - C14
+  capture_status: raw
+- id: E23
+  date: '2026-11-29'
+  actor: pundit
+  kind: say
+  round: 2
+  value: Andrew Curran viết thêm rằng theo ông tiền mã hóa lúc này vẫn an toàn, nhưng
+    tuyên bố sắp tới, có thể ngay thứ Hai, sẽ là lời cảnh báo rằng sự an toàn ấy chỉ
+    là tạm thời.
+  claim: An toàn lúc này, nhưng chỉ tạm thời.
+  tier: S
+  tier_reason: Cointelegraph trích nguyên văn; bài gốc trên X không chụp được. Cùng
+    nguồn với E16, dễ đếm trùng.
+  url: https://cointelegraph.com/magazine/anthropic-lattice-breakthrough-report-but-many-rumors-wrong-hodlers-digest
+  capture:
+  - C16
+  capture_status: raw
+rounds:
+- round: 1
+  cutoff: '2026-11-30T06:30:00Z'
+  events: E01-E20
+- round: 2
+  cutoff: '2026-11-30T07:10:00Z'
+  events: E21-E23

@@ -153,3 +153,39 @@ captures:
   - name: C13_latticefrontier_gitlog.txt
     bytes: 162749
     sha256: be19707c76442b44f1838aa4346af68336945bc85b50f80361d4c7c2f125ca25
+- id: C14
+  url: https://cirg.org/statements/1/
+  captured_at: '2026-11-30T07:09:00Z'
+  method: curl raw
+  status: ok
+  files:
+  - name: C14.headers
+    bytes: 712
+    sha256: f18eb1058814de0efc749b1095bed94ae25bc8a7e8ad2fc2ea752ed76eacf838
+  - name: C14.html
+    bytes: 3086
+    sha256: 596b0fff01a2a43b0f3b5f21cffbcd7253d13d191902f6c6ea14b78b0cbbb615
+- id: C15
+  url: https://www.coindesk.com/tech/2026/11/29/top-cryptographers-form-review-group-as-rumors-swirl-over-ai-breakthroughs-in-encryption
+  captured_at: '2026-11-30T07:09:00Z'
+  method: curl raw
+  status: 'blocked: Vercel security checkpoint, không dùng'
+  files:
+  - name: C15.headers
+    bytes: 576
+    sha256: 00e4d63dc9e15ca81be87bbd6b7f08d20819346ffefe548694302725bd8ee8d9
+  - name: C15.html
+    bytes: 25119
+    sha256: 9da14e6d13a66316c235e1a1d03c1bb13ee28a38c139829f88914ffbe9e0e253
+- id: C16
+  url: https://cointelegraph.com/magazine/anthropic-lattice-breakthrough-report-but-many-rumors-wrong-hodlers-digest
+  captured_at: '2026-11-30T07:09:00Z'
+  method: curl raw
+  status: ok
+  files:
+  - name: C16.headers
+    bytes: 2129
+    sha256: c038ef279813478db8f74da35d4bdcc40974ff44807ef239c6c573c7839a7308
+  - name: C16.html
+    bytes: 218611
+    sha256: c555384f6a5b06ef94c1d382543837808b2783d0b47a273225a9efca0c4adbb4

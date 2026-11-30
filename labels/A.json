@@ -43,6 +43,10 @@
     "world": {
       "c": 0.95,
       "reason": "Không có động cơ chiến lược, chỉ là quan sát vắng mặt."
+    },
+    "industry": {
+      "c": 0.35,
+      "reason": "Động cơ chính là trấn an khách hàng và giữ giá tài sản, nên lời trấn an được nói ra gần như bất kể thế giới thật."
     }
   },
   "events": {
@@ -245,11 +249,43 @@
         0.6
       ],
       "reason": "Chưa ai công bố thừa số RSA-2048, giảm nhẹ W4 vì phá thực tế thường lộ ra nhanh nhưng cửa sổ còn mở."
+    },
+    "E21": {
+      "T": [
+        0.6,
+        0.6,
+        0.55,
+        0.5,
+        0.25
+      ],
+      "reason": "Sàn có động cơ trấn an ở mọi thế giới, chỉ hơi chống W4 vì khi phá thực tế lời này dễ bị lật ngay."
+    },
+    "E22": {
+      "T": [
+        0.55,
+        0.5,
+        0.5,
+        0.5,
+        0.45
+      ],
+      "reason": "Tuyên bố chậm 48 giờ là bình thường với quy trình công bố có phối hợp, gần như không phân biệt thế giới."
+    },
+    "E23": {
+      "T": [
+        0.3,
+        0.55,
+        0.7,
+        0.55,
+        0.25
+      ],
+      "reason": "Bình luận viên nói an toàn nay nhưng chỉ tạm thời, hợp mối đe dọa lượng tử tương lai, nhưng cùng nguồn với E16 nên yếu."
     }
   },
   "flags": [
     "E01 và E03 dùng cùng một url (dòng thời gian của Alex Thorn), không phải bài gốc; có thể hai sự kiện cùng một nguồn trung gian.",
     "E12 có phần phân loại chuyên môn do người lập sổ tự làm, nên ranh giới tám chuyên gia lưới mang tính diễn giải.",
-    "E16 phần lớn suy ra từ cùng chương trình hội thảo như E08, dễ đếm trùng bằng chứng."
-  ]
+    "E16 phần lớn suy ra từ cùng chương trình hội thảo như E08, dễ đếm trùng bằng chứng.",
+    "E23 cùng tác giả và cùng mạch với E16, dễ đếm trùng bằng chứng."
+  ],
+  "round2_submitted_at": "2026-11-30T07:10:06Z"
 }
