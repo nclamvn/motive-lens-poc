@@ -1,6 +1,6 @@
 # Engine v2, lõi phán đoán
 
-Trạng thái. ĐỀ XUẤT, chờ anh Lâm nghiệm thu. Dự báo đóng băng v1 giữ nguyên, không bị thay thế. Engine v2 chỉ được dùng để đóng băng chính thức sau khi được duyệt.
+Trạng thái. ĐỀ XUẤT, chờ anh Lâm nghiệm thu. Bản hiện hành là v2.2 (mục 6), đạt nghiệm thu giả lập; kết quả ở sim_v2/REPORT.md. Dự báo đóng băng v1 giữ nguyên, không bị thay thế. Engine v2 chỉ được dùng để đóng băng chính thức sau khi được duyệt.
 
 Ngày chốt. 2026-12-01. File này được commit TRƯỚC khi chạy bộ kiểm giả lập và trước khi chạy v2 trên vụ mật mã. Tham số ở mục 3 không được chỉnh sau khi thấy kết quả.
 

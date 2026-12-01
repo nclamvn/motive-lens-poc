@@ -45,3 +45,35 @@ Nghiệm thu theo tiêu chí mục 4: ĐẠT.
 ## Giới hạn
 
 Bộ giả lập sinh dữ liệu từ chính dạng likelihood của engine (trừ R5). Kết quả giả lập là điều kiện cần. Bằng chứng đủ chỉ đến từ nhiều ca thật được đăng ký trước, có prior do người đặt.
+
+## v2.2, prior động (spec mục 6)
+
+Trình tự: chốt spec và sổ đột phá (commit d7e2de8); phát hiện và sửa lỗi rò tương lai ở G7 trước khi có kết quả nào (so theo ngày đã để lọt B07); chốt bộ giả lập; chạy seed 5151; rồi mới hồi cứu.
+
+### Giả lập (seed 5151, 300 ca mỗi chế độ)
+
+| Chế độ | v2.1 | v2.2 | Nghĩa đen | v2.2 − v2.1, khoảng 90% |
+|---|---|---|---|---|
+| R1 | 0.267 | **0.283** | 0.235 | +0.016 [+0.006, +0.026] |
+| R2 | 0.312 | **0.322** | 0.511 | +0.010 [+0.001, +0.019] |
+| R3 | 0.361 | **0.379** | 0.572 | +0.018 [+0.009, +0.028] |
+| R4 | 0.344 | **0.353** | 0.744 | +0.009 [+0.000, +0.019] |
+| R5 | 0.330 | **0.343** | 0.531 | +0.013 [+0.004, +0.023] |
+| R6 | 0.574 | **0.549** | 0.646 | -0.025 [-0.038, -0.012] |
+| R7 Thế giới tăng tốc | 0.534 | **0.448** | 0.719 | -0.086 [-0.107, -0.065] |
+| R7s Đối chứng tĩnh | 0.385 | **0.393** | 0.566 | +0.008 [-0.005, +0.021] |
+
+Nghiệm thu: ĐẠT. Cái giá: ở các chế độ đứng yên, v2.2 tệ hơn v2.1 từ 0,009 đến 0,018, vì nhiễu Poisson trong sổ đột phá đôi khi bị đọc thành tăng tốc. Lợi ích: −0,086 ở thế giới tăng tốc, −0,025 khi prior lệch.
+
+### Hồi cứu vụ mật mã (ĐÃ BIẾT ĐÁP ÁN; thiết kế v2.2 được gợi ý từ chính vụ này, nên đây không phải bằng chứng nghiệm thu)
+
+| Vòng | v1 | v2.1 | v2.2 | Nghĩa đen | Đứng đầu theo v2.2 | G6 (A / B) |
+|---|---|---|---|---|---|---|
+| Vòng 1 | 0.799 | 0.512 | **0.340** | 0.185 | W2 (54%) | 42% / 53% |
+| Vòng 2 | 0.794 | 0.513 | **0.341** | 0.157 | W2 (54%) | 43% / 57% |
+| Vòng 3 | 0.737 | 0.471 | **0.306** | 0.072 | W2 (57%) | 40% / 53% |
+| Vòng 4 | 0.288 | 0.209 | **0.122** | 0.000 | W2 (73%) | 28% / 38% |
+
+Prior động tại vòng 1 dùng B01–B06 (B07 bị G7 loại): tốc độ tăng 0.19/tháng, thời gian bán hủy của tần suất nền 3.7 tháng, ε_dyn = 0.6, Λ = 0.87.
+
+Đọc kết quả. Với prior động, W2 đứng đầu ngay từ vòng 1 (khoảng 55%), so với 27% ở v1. Brier vòng 1 giảm từ 0,80 xuống 0,34. Đọc nghĩa đen vẫn tốt hơn, và G6 vẫn báo mong manh ở cả bốn vòng. Điều đó đúng: với chừng ấy bằng chứng, W1 và W2 thật sự sát nhau, và một engine trung thực phải nói thế.
