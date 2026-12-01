@@ -39,9 +39,6 @@ tests = [
  ("G4 T ngoài khoảng", edit_label(lambda j: j['events']['E07'].update(T=[0, .5, .5, .5, .5])), "G4"),
 ]
 ok = all([bites(*t) for t in tests])
-print("Tất cả cổng đều có răng." if ok else "CÓ CỔNG KHÔNG CẮN."); sys.exit(0 if ok else 1)
-
-
 def test_g7_no_future_leak():
     import sys as _s
     _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
@@ -53,4 +50,8 @@ def test_g7_no_future_leak():
     print("CẮN G7 rò tương lai")
 
 
-test_g7_no_future_leak()
+try:
+    test_g7_no_future_leak()
+except AssertionError as ex:
+    print("G7 KHÔNG CẮN:", ex); ok = False
+print("Tất cả cổng đều có răng." if ok else "CÓ CỔNG KHÔNG CẮN."); sys.exit(0 if ok else 1)
