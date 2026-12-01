@@ -40,3 +40,17 @@ tests = [
 ]
 ok = all([bites(*t) for t in tests])
 print("Tất cả cổng đều có răng." if ok else "CÓ CỔNG KHÔNG CẮN."); sys.exit(0 if ok else 1)
+
+
+def test_g7_no_future_leak():
+    import sys as _s
+    _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+    from engine_v2 import dynamic_prior
+    _, i4 = dynamic_prior("2026-11-30T15:44:53Z", [0.55, 0.275, 0.1, 0.055, 0.02])
+    _, iafter = dynamic_prior("2026-11-30T23:00:00Z", [0.55, 0.275, 0.1, 0.055, 0.02])
+    assert "B07" not in i4["used"], "G7 để lọt B07 vào vòng 4"
+    assert "B07" in iafter["used"], "G7 loại nhầm B07 sau khi đã đăng"
+    print("CẮN G7 rò tương lai")
+
+
+test_g7_no_future_leak()

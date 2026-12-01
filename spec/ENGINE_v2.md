@@ -87,7 +87,7 @@ Nguyên lý. Thông tin tần suất nền có tuổi thọ. Khi tốc độ đ�
 
 ### 6.2 Cổng G7, chống rò tương lai
 
-Chỉ dùng mục có ngày nhỏ hơn hoặc bằng ngày đóng băng. Mục có `status: retracted` có trọng số 0. Engine báo danh sách mục đã dùng, để kiểm được rằng không mục nào sau thời điểm đóng băng lọt vào.
+Chỉ dùng mục có thời điểm công bố nhỏ hơn hoặc bằng thời điểm đóng băng, so đến từng giây; mục chỉ có ngày được coi là công bố lúc 23:59:59 UTC ngày đó. (Sửa ngày 01/12 trước khi chạy giả lập và hồi cứu: câu chữ ban đầu so theo ngày đã để lọt B07, đăng 22:47 UTC, vào bản đóng băng lúc 15:44 UTC cùng ngày. Lỗi bị phát hiện khi chạy thử hàm, chưa có kết quả nào dùng nó.) Mục có `status: retracted` có trọng số 0. Engine báo danh sách mục đã dùng, để kiểm được rằng không mục nào sau thời điểm đóng băng lọt vào.
 
 ### 6.3 Tính toán
 

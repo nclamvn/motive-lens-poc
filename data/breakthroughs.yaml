@@ -58,6 +58,7 @@ entries:
     source: https://www.anthropic.com/research
   - id: B07
     date: 2026-11-30
+    time_utc: "22:47"
     lab: Anthropic
     domain: crypto
     weight: 1.0

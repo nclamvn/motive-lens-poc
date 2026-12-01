@@ -154,6 +154,75 @@ def predict_v2(b):
             "ensemble": {"v2": pool("v2"), "v1_vec": pool("v1_vec"), "literal": pool("literal")}, "g5": g5}
 
 
+# ---------- v2.2: prior động (spec mục 6) ----------
+DYN = {"version": "2.2", "window_days": 180, "a": 0.5, "age_months": 120, "eps_min": 0.1, "eps_max": 0.6,
+       "kappa": 0.5, "domains": ["crypto", "complexity"], "horizon_end": "2027-01-31"}
+
+
+def dyn_from_counts(n1, n2, n2_dom, tau_days, labeler_prior, kappa=DYN["kappa"], P=DYN):
+    a = P["a"]; half = P["window_days"] / 2
+    g = max(0.0, math.log((n2 + a) / (n1 + a)) / half)            # mỗi ngày
+    if g > 0:
+        t_half_months = (math.log(2) / g) / 30.44
+        eps = 1 - 2 ** (-P["age_months"] / t_half_months)
+    else:
+        t_half_months = float("inf"); eps = 0.0
+    eps = min(max(eps, P["eps_min"]), P["eps_max"])
+    r = (n2_dom + a) / half * math.exp(g * half / 4)
+    gp = min(g / 2, math.log(2) / 30)
+    integ = tau_days if gp < 1e-12 else (math.exp(gp * tau_days) - 1) / gp
+    lam = kappa * r * integ
+    p0 = math.exp(-lam)
+    pdyn = np.array([p0] + [(1 - p0) / 4] * 4)
+    pi = (1 - eps) * np.asarray(labeler_prior, float) + eps * pdyn
+    return pi / pi.sum(), {"g_per_month": g * 30.44, "t_half_months": t_half_months, "eps_dyn": eps,
+                           "rate_dom_per_month": r * 30.44, "Lambda": lam, "pi_dyn": pdyn.tolist()}
+
+
+def dynamic_prior(as_of, labeler_prior, horizon_end=DYN["horizon_end"], domains=DYN["domains"], kappa=DYN["kappa"]):
+    """G7: chỉ dùng mục có ngày <= as_of."""
+    import yaml, datetime as dt
+    rec = yaml.safe_load(open(os.path.join(ROOT, "data", "breakthroughs.yaml"), encoding="utf-8"))["entries"]
+    as_s = str(as_of).replace("Z", "")
+    as_of_t = dt.datetime.fromisoformat(as_s if "T" in as_s else as_s + "T00:00:00")
+    as_of_d = as_of_t.date()
+    start = as_of_d - dt.timedelta(days=DYN["window_days"]); mid = as_of_d - dt.timedelta(days=DYN["window_days"] / 2)
+    used, n1, n2, n2d = [], 0.0, 0.0, 0.0
+    for e in rec:
+        d = e["date"] if isinstance(e["date"], dt.date) else dt.date.fromisoformat(str(e["date"]))
+        w = 0.0 if e.get("status") == "retracted" else float(e["weight"])
+        tm = str(e.get("time_utc", "23:59:59"))
+        ts = dt.datetime.fromisoformat(f"{d.isoformat()}T{tm if tm.count(':') == 2 else tm + ':00'}")
+        if ts > as_of_t or d <= start:          # G7: so đến từng giây; mục chỉ có ngày coi như cuối ngày
+            continue
+        used.append(e["id"])
+        if d <= mid: n1 += w
+        else:
+            n2 += w
+            if e["domain"] in domains: n2d += w
+    tau = (dt.date.fromisoformat(horizon_end) - as_of_d).days
+    pi, info = dyn_from_counts(n1, n2, n2d, tau, labeler_prior, kappa)
+    info.update({"as_of": str(as_of_d), "used": used, "n1": n1, "n2": n2, "n2_dom": n2d, "tau_days": tau})
+    return pi, info
+
+
+def predict_v22(b, as_of):
+    per = {}
+    for name, L in b["labels"].items():
+        T, q, ai, ia, cand, prior, clusters, actors = arrays_from(b, L)
+        d = cluster_weights(clusters)
+        pi, info = dynamic_prior(as_of, prior)
+        P = dict(V2, eps=0.0)
+        post, band, learned, ess, _ = v2_core(T, q, ai, ia, cand, pi, d, np.random.default_rng(V2["seed"]), P, want_detail=True)
+        frag = g6_fragility(T, q, ai, ia, cand, pi, d, np.random.default_rng(V2["seed"] + 1))
+        per[name] = {"v22": post.tolist(), "band": band, "prior_used": pi.tolist(), "dyn": info,
+                     "learned_candor": {a: round(float(x), 3) for a, x in zip(actors, learned)},
+                     "g6_flip_rate": frag, "g6_fragile": frag > V2["g6_flag"], "ess": round(ess, 1)}
+    blind = [n for n, L in b["labels"].items() if L.get("blind")]
+    return {"engine": "v2.2", "params": {**V2, "eps": "dynamic", "dyn": DYN}, "per_labeler": per, "blind_labelers": blind,
+            "ensemble": {"v22": [sum(per[n]["v22"][j] for n in blind) / len(blind) for j in range(5)]}}
+
+
 def load_bundle_file(path):
     core = json.load(open(path, encoding="utf-8"))
     return core
