@@ -1,0 +1,19 @@
+# Khai báo nhóm trùng nguồn cho engine v2.1. Chỉ dựa trên cờ đếm trùng của người gán nhãn mù,
+# ghi trước khi biết đáp án. Sự kiện không có ở đây được coi là độc lập (d = 1).
+version: 1
+clusters:
+  - id: thorn-timeline
+    events: [E01, E03]
+    flag: "labels/A.json vòng 1: E01 và E03 dùng cùng một url, có thể cùng nguồn trung gian"
+  - id: workshop-program
+    events: [E08, E16, E23]
+    flag: "vòng 1: E16 phần lớn suy ra từ cùng chương trình hội thảo như E08; vòng 2: E23 cùng nguồn với E16"
+  - id: silence
+    events: [E19, E22, E27]
+    flag: "vòng 3 (A và B): E27 lặp lại quan sát của E22 và E19"
+  - id: kobeissi-morning
+    events: [E24, E25, E26]
+    flag: "vòng 3 (A và B): cùng tác giả, cùng buổi sáng, không phải ba bằng chứng độc lập"
+  - id: title-hash
+    events: [E28, E29, E30, E32]
+    flag: "vòng 4 (A và B): E28, E29, E30 cùng chứng minh một bài báo; E32 có thể chỉ là tiếng vọng của tiêu đề"
