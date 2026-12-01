@@ -1,0 +1,66 @@
+# Sổ đột phá do AI tạo ra, đầu vào của prior động (spec/ENGINE_v2.md mục 6).
+# Quy tắc đưa vào: kết quả giải một bài toán mở, hoặc cải thiện kết quả tốt nhất đã biết,
+# có bài viết công khai của phòng lab hoặc tác giả. Trọng số 1 cho lời giải bài toán mở hoặc
+# đột phá về bậc; 0,5 cho cải tiến kết quả đã biết hoặc kỷ lục chủ yếu nhờ kỹ thuật.
+# Sản phẩm và tính năng không tính. Kết quả bị rút lại ghi status: retracted (trọng số 0).
+# Giới hạn: sổ chỉ gồm các mục tìm thấy và kiểm được trong phiên làm việc ngày 30/11–01/12/2026,
+# chủ yếu từ trang research của Anthropic và báo chí; nhiều khả năng còn thiếu (đếm thiếu là thận trọng).
+version: 1
+entries:
+  - id: B01
+    date: 2026-07-28
+    lab: Anthropic
+    domain: crypto
+    weight: 1.0
+    status: published
+    what: "Thuật toán khôi phục khóa mới cho HAWK, giảm một nửa kích thước khóa hiệu dụng (Claude Mythos Preview)."
+    source: https://www.anthropic.com/research/discovering-cryptographic-weaknesses
+  - id: B02
+    date: 2026-07-28
+    lab: Anthropic
+    domain: crypto
+    weight: 0.5
+    status: published
+    what: "Tăng tốc 200–800 lần tấn công meet-in-the-middle lên AES-128 rút gọn 7 vòng."
+    source: https://www.anthropic.com/research/discovering-cryptographic-weaknesses
+  - id: B03
+    date: 2026-09-15
+    date_note: "Báo chí chỉ ghi tháng 9/2026; ngày 15 là ước lượng giữa tháng."
+    lab: Anthropic
+    domain: crypto
+    weight: 0.5
+    status: published
+    what: "Phân tích thừa số RSA-896 bằng CADO-NFS do Claude chuyển sang GPU; kỷ lục kỹ thuật, không có toán mới."
+    source: https://paddo.dev/blog/rsa-2048-rumour/
+  - id: B04
+    date: 2026-10-16
+    lab: Anthropic
+    domain: quantum
+    weight: 0.5
+    status: published
+    what: "Claude thiết kế mạch lượng tử hiệu quả hơn các thiết kế đã công bố."
+    source: https://www.anthropic.com/research
+  - id: B05
+    date: 2026-10-26
+    lab: OpenAI và Anthropic
+    domain: complexity
+    weight: 1.0
+    status: published
+    what: "Bác bỏ Giả thuyết Thời gian Mũ (ETH): thuật toán thời gian dưới mũ cho 3-SAT; hai phòng lab độc lập, tính là một đột phá."
+    source: https://en.wikipedia.org/wiki/Exponential_time_hypothesis
+  - id: B06
+    date: 2026-11-17
+    lab: Anthropic
+    domain: physics
+    weight: 1.0
+    status: published
+    what: "Claude giải hai bài toán mở trong vật lý lỗ đen."
+    source: https://www.anthropic.com/research
+  - id: B07
+    date: 2026-11-30
+    lab: Anthropic
+    domain: crypto
+    weight: 1.0
+    status: published
+    what: "Thuật toán lượng tử tựa đa thức cho lưới module trên vành cyclotomic lũy thừa hai. SAU mọi lần đóng băng của vụ mật mã; cổng G7 phải loại mục này khỏi các vòng 1–4."
+    source: https://github.com/anthropics/formal-math

@@ -73,3 +73,37 @@ v2.1, chốt TRƯỚC khi chạy tập kiểm mới.
 Tập kiểm của v2.1 dùng seed 4242, 300 ca mỗi chế độ. Tiêu chí nghiệm thu giữ như mục 4.
 
 Giới hạn cần nói rõ. Bộ giả lập sinh dữ liệu từ chính dạng likelihood mà engine dùng, chỉ trừ R5. Vì vậy kết quả giả lập là điều kiện cần, chưa phải điều kiện đủ. Bằng chứng thật chỉ đến từ nhiều ca thật được đăng ký trước.
+
+## 6. v2.2: prior động
+
+Lỗi cần sửa. Prior của v1, v2.0 và v2.1 là lát cắt tĩnh. Người gán nhãn ước lượng tần suất nền từ hàng chục năm toán học do con người làm, rồi dùng nó cho một cửa sổ phân xử nằm trong thời kỳ AI giải toán với nhịp khác hẳn. Đây là lỗi đo thời gian bằng đồng hồ cũ.
+
+Nguyên lý. Thông tin tần suất nền có tuổi thọ. Khi tốc độ đột phá tăng nhanh, tần suất nền cũ mất giá trị nhanh tương ứng. Prior phải được tính lại tại đúng thời điểm đóng băng, từ hồ sơ đột phá gần đây.
+
+### 6.1 Đầu vào
+
+- `data/breakthroughs.yaml`: sổ đột phá do AI tạo ra, mỗi mục có ngày, lĩnh vực, trọng số (1 hoặc 0,5), trạng thái.
+- Tham số của ca, ghi trong file này: lĩnh vực liên quan của vụ mật mã là {crypto, complexity}; hệ số khớp tiêu chí κ = 0,5, tức một nửa số đột phá trong lĩnh vực sẽ thỏa tiêu chí W1 trở lên của ca; cuối cửa sổ phân xử 2027-01-31.
+
+### 6.2 Cổng G7, chống rò tương lai
+
+Chỉ dùng mục có ngày nhỏ hơn hoặc bằng ngày đóng băng. Mục có `status: retracted` có trọng số 0. Engine báo danh sách mục đã dùng, để kiểm được rằng không mục nào sau thời điểm đóng băng lọt vào.
+
+### 6.3 Tính toán
+
+1. Cửa sổ quan sát là 180 ngày trước thời điểm đóng băng, chia hai nửa 90 ngày. Gọi n1, n2 là tổng trọng số ở nửa cũ và nửa mới, tính trên mọi lĩnh vực.
+2. Tốc độ tăng g = ln((n2 + a) / (n1 + a)) / 90 ngày, với a = 0,5. Nếu g âm thì lấy g = 0.
+3. Thời gian bán hủy của thông tin tần suất nền là T½ = ln 2 / g. Tần suất nền của người gán nhãn được coi là có tuổi A = 120 tháng. Hệ số mất giá là ε_dyn = 1 − 2^(−A / T½), kẹp trong [0,1; 0,6]. Khi thế giới đứng yên, ε_dyn = 0,1, giống v2.1. Khi thế giới tăng tốc, ε_dyn tối đa 0,6, nên phán đoán của người gán nhãn luôn giữ ít nhất 40%.
+4. Tốc độ hiện tại trong lĩnh vực là r = (n2_dom + a) / 90 · e^(g · 22,5), ngoại suy từ giữa nửa mới đến thời điểm đóng băng. Số đột phá kỳ vọng trong cửa sổ phân xử dài τ ngày là Λ = κ · r · ∫₀^τ e^(g′s) ds, với g′ = min(g / 2, ln 2 / 30). Tốc độ tăng trong tương lai được co một nửa và chặn trên, để không kéo đường cong lên trời.
+5. Prior động: π_dyn(W0) = e^(−Λ), và π_dyn(Wk) = (1 − e^(−Λ)) / 4 với k = 1..4. Phần sau là phân bố không biết gì trên các thế giới có đột phá.
+6. Prior dùng là π = (1 − ε_dyn) · π_L + ε_dyn · π_dyn. Mục này thay hoàn toàn ε cố định của v2.1. Mọi phần khác của v2.1 giữ nguyên.
+
+### 6.4 Kiểm
+
+Bộ giả lập thêm hai chế độ.
+- R7, thế giới tăng tốc: tốc độ đột phá tăng theo thời gian, và phân bố hạng đột phá trôi khỏi tần suất nền cũ. Prior của người gán nhãn đứng yên ở tần suất cũ. Engine nhận hồ sơ đột phá gần đây có nhiễu Poisson.
+- R7s, đối chứng tĩnh: cùng cấu trúc nhưng không tăng tốc. v2.2 không được tệ hơn v2.1 ở chế độ này.
+
+Tiêu chí nghiệm thu của v2.2: không tệ hơn v2.1 quá 0,02 ở R1–R6 và R7s; tốt hơn v2.1 ở R7. Seed 5151, 300 ca mỗi chế độ. Tham số trên được chốt trước khi chạy, không chỉnh sau.
+
+Rủi ro đã biết. Sổ đột phá còn thiếu, nên tốc độ bị đếm thiếu. Sổ chỉ gồm thành công đã công bố, nên có thiên lệch sống sót. Phân bố không biết gì trên W1–W4 cho W4 một khối lượng prior lớn hơn trực giác; bằng chứng như E20 sẽ phải kéo nó xuống.
