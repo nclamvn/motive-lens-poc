@@ -34,3 +34,27 @@ Lý do:
 2. F10 gộp RSA vào. Thứ chung của RSA và ECC là Shor, nên K0 không giảm sâu.
 3. F3 và F11 cùng giữ K3 dưới 10%.
 4. Tín hiệu phân biệt then chốt còn mở: nếu tài liệu tiếp theo tách RSA ra khỏi danh sách, K1+K2 tăng mạnh. Nếu RSA-3072 và P-384 cũng bị yêu cầu thay sớm, K0 tăng.
+
+## Cập nhật 2 · 2026-12-04 23:50 +07
+
+### Sự kiện mới
+
+| Id | Tác nhân | Loại | Nội dung | Cụm, ghi chú |
+|---|---|---|---|---|
+| F14 | FT (2 nguồn biết chuyện) | say | Phát hiện không làm tổn hại RSA-2048. Nghiên cứu lưới của Anthropic là chuyện riêng, bị lẫn với tiết lộ nghiêm trọng hơn | Nguồn ẩn danh có tiếp cận. Chống K0 dạng "giảm tài nguyên Shor" |
+| F15 | NCSC (Whitehouse, đương chức) | say | Phát hiện là thật, liên quan "thuật toán khác đang dùng", không đe dọa tức thời | Độc lập với NSA (khác quốc gia). Ủng hộ K1, K2 |
+| F16 | NSA (theo NYT) | act | Đề nghị OpenAI và Anthropic tạm dừng nghiên cứu có thể làm yếu mật mã | Hành động tốn kém. Hướng nghiên cứu còn đào sâu được. Kéo Q1 xuống |
+| F17 | Rob Joyce (cựu NSA) | say | Không có phá RSA, ECC "vẫn vững", AI kéo Q-day lại gần, "không phải khẩn cấp chiến thuật" | Cựu quan chức, có thể không được brief. Động cơ trấn an. Nghiêng K0 |
+| F18 | Prince | act | Xóa câu "có những thứ tệ hơn thế"; nói đây là sự kiện mới, tách khỏi công bố của Anthropic | Rút lại tín hiệu mạnh, giảm c của F5 |
+| F19 | Google | act | Đẩy mốc PQC về 2029 | Nhẹ hơn F9 |
+| F20 | CSA Singapore | say | Khuyến cáo đẩy nhanh di trú, nhắc bài lưới | Cùng cụm khuyến cáo chính phủ |
+
+### Phân bố mới
+
+Q1 = 25% (trước 30%). F16 cho thấy phía chính phủ muốn ghìm thông tin.
+
+| K0 | K1 | K2 | K3 |
+|---|---|---|---|
+| 24% | 36% | 31% | 9% |
+
+Lý do: F14 và F15 cùng tách RSA ra khỏi "thuật toán khác đang dùng". Nếu phát hiện là giảm tài nguyên lượng tử cho Shor thì RSA-2048 dính tương tự, nên K0 giảm. F15, F3 và F17 cùng nói không khẩn cấp, giữ K3 dưới 10%. F16 hợp với kịch bản kết quả hiện chưa thực dụng nhưng hướng đi còn đào tiếp được (K1, K2).
